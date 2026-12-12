@@ -1,0 +1,114 @@
+/* Hango's Concept — feuille de style du site principal (outils.html garde style.css) */
+:root{--navy:#0f2942;--blue:#1a4a7a;--line:#2e7dd1;--paper:#f3f6fa;--ink:#10202f;--muted:#566779;--orange:#f0861a;--card:#fff;--border:#d3dce7;--r:4px}
+@media (prefers-color-scheme:dark){:root{--paper:#0a1827;--ink:#e8eef5;--muted:#9db0c4;--card:#10263c;--border:#223d58;--line:#5aa2ea}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:'Source Sans 3',Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;font-size:1.05rem}
+h1,h2,h3{font-family:'Montserrat',Arial,sans-serif;line-height:1.2}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+/* En-tête */
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50;border-bottom:3px solid var(--orange)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marque{display:flex;align-items:center;gap:12px;text-decoration:none;font:700 1.05rem 'Montserrat',sans-serif}
+.marque img{height:40px;width:auto;border-radius:3px}
+nav{display:flex;gap:4px}
+nav a{color:#cfe0f2;text-decoration:none;padding:8px 12px;border-radius:var(--r);font-size:.95rem}
+nav a:hover,nav a.actif{background:rgba(255,255,255,.1);color:#fff}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:var(--r);padding:6px 12px;font:inherit}
+@media(max-width:860px){.menu-btn{display:block}nav{display:none;position:absolute;top:67px;left:0;right:0;background:var(--navy);flex-direction:column;padding:10px 20px 16px}nav.ouvert{display:flex}}
+/* Accueil : une planche d'architecte */
+.hero{background:var(--navy);color:#fff;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:36px 36px;padding:64px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 small{display:block;font-size:.5em;font-weight:600;color:#9cc4ee;margin-top:14px;letter-spacing:0}
+.hero p.desc{margin:22px 0 28px;max-width:52ch;color:#d6e4f3}
+.boutons{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:var(--r);font:600 .98rem 'Montserrat',sans-serif;text-decoration:none;border:2px solid var(--orange);background:var(--orange);color:#111}
+.btn:hover{filter:brightness(1.08)}
+.btn.vide{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.hero .outil{margin-top:26px;font-size:.95rem;color:#b9cde2}
+.hero .outil a{color:#fff}
+.planche{background:var(--card);color:var(--ink);border:2px solid #fff;box-shadow:8px 8px 0 rgba(0,0,0,.25)}
+.planche .cote{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:.8rem;color:var(--muted)}
+.planche .cote i{flex:1;height:0;border-top:1px solid var(--muted);position:relative}
+.planche .cote i::before,.planche .cote i::after{content:"";position:absolute;top:-5px;height:10px;border-left:1px solid var(--muted)}
+.planche .cote i::before{left:0}.planche .cote i::after{right:0}
+.planche img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.cartouche{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid var(--ink)}
+.cartouche div{padding:8px 12px;border-bottom:1px solid var(--border);font-size:.88rem}
+.cartouche div:nth-child(odd){border-right:1px solid var(--border)}
+.cartouche span{display:block;font-size:.72rem;color:var(--muted)}
+.cartouche b{font-weight:600}
+@media(max-width:860px){.hero{padding:44px 0 52px}.hero .wrap{grid-template-columns:1fr;gap:36px}}
+/* Sections */
+section.bloc{padding:68px 0}
+section.bloc.alt{background:var(--card)}
+h2.titre{display:flex;align-items:center;gap:16px;font-size:clamp(1.4rem,3vw,1.9rem);margin-bottom:34px;color:var(--ink)}
+h2.titre::after{content:"";flex:1;height:0;border-top:1px solid var(--line);opacity:.6;max-width:420px}
+.grille{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.boite{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--navy);border-radius:var(--r);padding:22px}
+.alt .boite{background:var(--paper)}
+.boite h3{font-size:1.05rem;margin-bottom:10px}
+.boite ul{list-style:none}
+.boite li{padding:4px 0 4px 18px;position:relative}
+.boite li::before{content:"";position:absolute;left:0;top:.95em;width:8px;border-top:2px solid var(--orange)}
+.boite p{color:var(--muted)}
+.apropos{display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:start}
+.apropos img{width:100%;aspect-ratio:3/4;object-fit:cover;border:2px solid var(--navy);box-shadow:6px 6px 0 var(--orange)}
+.apropos p{max-width:68ch}
+@media(max-width:700px){.apropos{grid-template-columns:1fr}.apropos img{max-width:200px}}
+/* Compétences */
+.comp{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.comp h3{margin-bottom:14px}
+.niv{margin-bottom:14px}
+.niv span{display:block;font-size:.95rem;margin-bottom:4px}
+.fond{height:8px;background:var(--border);border-radius:2px;overflow:hidden}
+.remplit{height:100%;width:0;background:var(--blue);transition:width 1s ease}
+@media(prefers-color-scheme:dark){.remplit{background:var(--line)}}
+@media(prefers-reduced-motion:reduce){.remplit{transition:none}html{scroll-behavior:auto}}
+/* Projets */
+.filtres{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.filtres button{font:600 .9rem 'Montserrat',sans-serif;padding:8px 16px;border-radius:var(--r);border:1px solid var(--navy);background:transparent;color:var(--ink);cursor:pointer}
+.filtres button[aria-pressed=true]{background:var(--navy);color:#fff}
+.projets{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.fiche{background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.fiche[hidden]{display:none}
+.fiche .vue{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--border);border:0;cursor:zoom-in}
+.fiche .sans-img{aspect-ratio:16/10;display:grid;place-items:center;font-size:2.6rem;background:var(--navy);color:#fff;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px}
+.fiche .corps{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.fiche .type{font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:6px}
+.fiche h3{font-size:1.05rem}
+.fiche p{color:var(--muted);font-size:.97rem}
+.fiche .lien{margin-top:auto;padding-top:8px;font-weight:600;color:var(--blue);text-decoration:none}
+.fiche .lien:hover{text-decoration:underline}
+@media(prefers-color-scheme:dark){.fiche .lien{color:var(--line)}}
+/* Contact */
+.contact{display:grid;gap:36px;grid-template-columns:1fr 1.2fr}
+@media(max-width:800px){.contact{grid-template-columns:1fr}}
+.infos p{margin-bottom:12px}
+.infos a{text-decoration:none;border-bottom:1px solid var(--line)}
+form label{display:block;font-weight:600;font-size:.92rem;margin:0 0 4px}
+form input,form textarea{width:100%;padding:11px 12px;margin-bottom:14px;border:1px solid var(--border);border-radius:var(--r);background:var(--card);color:var(--ink);font:inherit}
+form button{cursor:pointer}
+/* Pied de page = cartouche */
+footer{background:var(--navy);color:#cfe0f2;padding:26px 0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer img{height:36px;width:auto;border-radius:3px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+/* Visionneuse */
+#zoom{position:fixed;inset:0;background:rgba(5,12,20,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:16px;cursor:zoom-out}
+#zoom.on{display:flex}
+#zoom img{max-width:100%;max-height:100%;object-fit:contain}
+/* Logiciels : ce que j'en fais */
+.logi{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.logi b{display:block;font-family:'Montserrat',sans-serif;font-size:.98rem}
+.logi span{color:var(--muted);font-size:.93rem}
+.logi em{font-style:normal;font-size:.8rem;font-weight:600;white-space:nowrap;padding:3px 10px;border:1px solid var(--orange);border-radius:var(--r)}
+/* BTP Suite */
+.intro{max-width:68ch;margin:-12px 0 28px}
+.etat{display:inline-block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:8px}
+.lienbtp{display:inline-block;margin-top:10px;font-weight:600;color:var(--blue);text-decoration:none}
+.lienbtp:hover{text-decoration:underline}
+@media(prefers-color-scheme:dark){.lienbtp{color:var(--line)}}

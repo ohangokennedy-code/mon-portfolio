@@ -3,10 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Outils de calcul — Hango's Concept</title>
+    <title>Travaux et matériaux | BTP Suite, Hango's Concept</title>
     <link rel="stylesheet" href="style.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
     <!-- Google Analytics -->
+    <meta name="description" content="Calculateur gratuit de quantités de matériaux (agglos, béton, peinture, carrelage) de la BTP Suite. Estimations indicatives."/>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-R582NB30T5"></script>
     <script>
      window.dataLayer = window.dataLayer || [];
@@ -233,7 +234,15 @@
         border-left: 4px solid #e67e22;
       }
 
+      .hyp-bloc { margin: 4px 0 16px; padding: 10px 14px; border: 1px dashed #9db0c4; border-radius: 8px; }
+      .hyp-bloc summary { cursor: pointer; font-weight: 600; }
+      .hyp { font-size: 13px; opacity: .85; grid-column: 1 / -1; }
+      .recap-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+      .recap-table th, .recap-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #d3dce7; }
+      @media print { header, footer, .hero, .outil-section:not(.recap-section), .recap-section button, .recap-section .input-groupe label + input { display: none !important; } .recap-section { box-shadow: none; } }
       @media (max-width: 768px) {
+        header { flex-wrap: wrap; min-height: 0 !important; padding: 12px 16px !important; gap: 8px; }
+        header nav { display: flex; flex-wrap: wrap; gap: 4px 10px; }
         .input-row { flex-direction: column; }
         .resultat-grid { grid-template-columns: 1fr 1fr; }
       }
@@ -258,6 +267,7 @@
           <a href="index.html#competences">Compétences</a>
           <a href="index.html#formations">Formations</a>
           <a href="index.html#projets">Projets</a>
+          <a href="btp-suite.html">BTP Suite</a>
           <a href="index.html#contact">Contact</a>
         </nav>
       </div>
@@ -266,12 +276,12 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-contenu">
-        <p class="hero-tag">Outil gratuit</p>
+        <p class="hero-tag">BTP Suite : travaux et matériaux (bêta)</p>
         <h1>Estimez les matériaux de votre projet</h1>
         <p class="hero-description">Obtenez en quelques clics une estimation des quantités d'agglos, béton, peinture et carrelage nécessaires pour votre construction.</p>
         <div class="hero-boutons">
           <a href="index.html#projets" class="btn-principal">Voir mes projets</a>
-          <a href="index.html#contact" class="btn-secondaire">Me contacter</a>
+          <a href="etudes.html" class="btn-secondaire">Espace professionnel : études techniques</a>
         </div>
       </div>
     </section>
@@ -306,13 +316,29 @@
             <input type="number" id="hauteur-murs" value="3" step="0.1" min="0" />
           </div>
           <div class="input-groupe">
-            <label>Type d'agglos</label>
-            <select id="type-agglos" onchange="updateChainage()">
-              <option value="12">12x20x40</option>
-              <option value="15">15x20x40</option>
-            </select>
+            <label>Périmètre extérieur des murs (m)</label>
+            <input type="number" id="perimetre-ext" step="0.1" min="0" placeholder="mesuré à l'intérieur du bâtiment" />
           </div>
         </div>
+        <p class="outil-intro" style="margin-top:-6px">Le périmètre extérieur permet de séparer les murs extérieurs des cloisons, sans compter deux fois les murs communs à deux pièces. Avec une seule pièce, il se calcule tout seul.</p>
+        <div class="input-row">
+          <div class="input-groupe">
+            <label>Agglos des murs extérieurs</label>
+            <select id="type-ext"><option value="15">15x20x40</option><option value="12">12x20x40</option><option value="20">20x20x40</option></select>
+          </div>
+          <div class="input-groupe">
+            <label>Agglos des cloisons</label>
+            <select id="type-int"><option value="12">12x20x40</option><option value="10">10x20x40</option><option value="15">15x20x40</option></select>
+          </div>
+        </div>
+        <details class="hyp-bloc"><summary>Hypothèses modifiables</summary>
+          <div class="input-row">
+            <div class="input-groupe"><label>Hauteur de l'agglo (cm)</label><input type="number" id="bloc-h" value="20" step="1" min="1" /></div>
+            <div class="input-groupe"><label>Longueur de l'agglo (cm)</label><input type="number" id="bloc-l" value="40" step="1" min="1" /></div>
+            <div class="input-groupe"><label>Épaisseur du joint (cm)</label><input type="number" id="bloc-joint" value="1" step="0.5" min="0" /></div>
+            <div class="input-groupe"><label>Pertes et coupes (%)</label><input type="number" id="agglos-pertes" value="5" step="1" min="0" /></div>
+          </div>
+        </details>
 
         <button class="btn-calculer" onclick="calculerAgglos()">Calculer les agglos</button>
 
@@ -320,7 +346,7 @@
           <h3>📊 Résultats — Agglos</h3>
           <div class="resultat-grid" id="grid-agglos"></div>
           <div class="avertissement">
-            ⚠️ Ces quantités sont des estimations indicatives. Elles ne tiennent pas compte des pertes et des coupes. Pour un devis précis et complet, contactez-moi.
+            ⚠️ Ces quantités sont des estimations indicatives. Elles incluent les pertes indiquées dans les hypothèses. Pour un devis précis et complet, contactez-moi.
           </div>
           <a href="index.html#contact" class="btn-devis">📋 Demander un devis complet</a>
         </div>
@@ -456,6 +482,22 @@
           </div>
         </div>
 
+        <details class="hyp-bloc" open><summary>Dosage retenu et hypothèses</summary>
+          <div class="input-row">
+            <div class="input-groupe"><label>Résistance du béton</label>
+              <select id="dosage" onchange="majDosage()"><option value="25">fc28 = 25 MPa (béton armé courant)</option><option value="autre">Autre résistance (étude de formulation)</option></select></div>
+            <div class="input-groupe"><label>Ciment (kg/m³)</label><input type="number" id="dos-ciment" value="350" step="5" min="1" oninput="statutDosage()" /></div>
+            <div class="input-groupe"><label>Sable (m³/m³)</label><input type="number" id="dos-sable" value="0.4" step="0.05" min="0.01" oninput="statutDosage()" /></div>
+            <div class="input-groupe"><label>Gravier (m³/m³)</label><input type="number" id="dos-gravier" value="0.8" step="0.05" min="0.01" oninput="statutDosage()" /></div>
+          </div>
+          <div class="input-row">
+            <div class="input-groupe"><label>Pertes (%)</label><input type="number" id="beton-pertes" value="5" step="1" min="0" /></div>
+            <div class="input-groupe"><label>Brouette (litres)</label><input type="number" id="brouette" value="60" step="5" min="10" /></div>
+          </div>
+          <p class="outil-intro" id="dosage-statut"></p>
+          <p class="outil-intro">Référence : BAEL 91 révisé 99. La norme fixe la résistance visée (fc28) ; la composition du béton en découle. Pour fc28 = 25 MPa, la composition type est de 350 kg de ciment, 400 L de sable et 800 L de gravier par m³ de béton en place. Le conducteur de travaux ou l'ingénieur des travaux peut l'adapter aux réalités du terrain ou à l'économie du projet : le récapitulatif l'indique alors. Pour une autre résistance, saisissez la composition de votre étude de formulation.</p>
+        </details>
+
         <button class="btn-calculer" onclick="calculerBeton()">Calculer le béton</button>
 
         <div class="resultats" id="resultats-beton">
@@ -471,12 +513,12 @@
       <!-- PEINTURE -->
       <div class="outil-section">
         <h2>🎨 Quantité de peinture</h2>
-        <p class="outil-intro">La surface des murs est reprise automatiquement depuis le calcul des agglos. Entrez la surface du plafond et le nombre de couches souhaité.</p>
+        <p class="outil-intro">Les surfaces de murs sont reprises de vos pièces et de vos ouvertures (une ouverture dans une cloison retire ses deux faces). Entrez la surface du plafond et le nombre de couches souhaité.</p>
 
         <div class="input-row">
           <div class="input-groupe">
             <label>Surface plafond (m²)</label>
-            <input type="number" id="surface-plafond" step="0.1" min="0" placeholder="ex: 60" />
+            <input type="number" id="surface-plafond" step="0.1" min="0" placeholder="vide = surface au sol" />
           </div>
           <div class="input-groupe">
             <label>Nombre de couches</label>
@@ -487,6 +529,11 @@
           </div>
         </div>
 
+        <div class="input-row">
+          <div class="input-groupe"><label>Peindre l'extérieur ?</label><select id="peindre-ext"><option value="1">Oui</option><option value="0">Non</option></select></div>
+          <div class="input-groupe"><label>Rendement (m²/L par couche)</label><input type="number" id="rendement" value="10" step="0.5" min="1" /></div>
+          <div class="input-groupe"><label>Pertes (%)</label><input type="number" id="peinture-pertes" value="5" step="1" min="0" /></div>
+        </div>
         <button class="btn-calculer" onclick="calculerPeinture()">Calculer la peinture</button>
 
         <div class="resultats" id="resultats-peinture">
@@ -502,18 +549,37 @@
       <!-- CARRELAGE -->
       <div class="outil-section">
         <h2>⬜ Quantité de carrelage</h2>
-        <p class="outil-intro">La surface au sol est reprise automatiquement depuis vos pièces. Une marge de 10% est ajoutée pour les coupes et les pertes.</p>
+        <p class="outil-intro">La surface au sol est reprise automatiquement depuis vos pièces. Indiquez le format du carreau et le contenu d'un carton, car les cartons varient d'un fournisseur à l'autre.</p>
+        <div class="input-row">
+          <div class="input-groupe"><label>Carreau : longueur (cm)</label><input type="number" id="carr-l" value="40" min="1" /></div>
+          <div class="input-groupe"><label>Carreau : largeur (cm)</label><input type="number" id="carr-w" value="40" min="1" /></div>
+          <div class="input-groupe"><label>Carreaux par carton</label><input type="number" id="carr-n" value="9" min="1" step="1" /></div>
+        </div>
+        <div class="input-row">
+          <div class="input-groupe"><label>Surface à carreler (m²)</label><input type="number" id="carr-surface" step="0.1" min="0" placeholder="vide = surface au sol des pièces" /></div>
+          <div class="input-groupe"><label>Pertes et coupes (%)</label><input type="number" id="carr-pertes" value="10" step="1" min="0" /></div>
+        </div>
 
         <button class="btn-calculer" onclick="calculerCarrelage()">Calculer le carrelage</button>
 
         <div class="resultats" id="resultats-carrelage">
-          <h3>📊 Résultats — Carrelage 40x40</h3>
+          <h3>📊 Résultats — Carrelage</h3>
           <div class="resultat-grid" id="grid-carrelage"></div>
           <div class="avertissement">
-            ⚠️ Ces quantités incluent une marge de 10% pour les coupes et pertes. Pour un devis précis, contactez-moi.
+            ⚠️ Ces quantités incluent les pertes indiquées. Pour un devis précis, contactez-moi.
           </div>
           <a href="index.html#contact" class="btn-devis">📋 Demander un devis complet</a>
         </div>
+      </div>
+
+    <!-- RÉCAPITULATIF -->
+      <div class="outil-section recap-section">
+        <h2>🧾 Récapitulatif du projet</h2>
+        <p class="outil-intro">Rassemble les calculs effectués ci-dessus, sans additionner des quantités de nature différente.</p>
+        <div class="input-groupe"><label>Nom du projet</label><input type="text" id="nom-projet" placeholder="ex: Villa F4, Séguéla" /></div>
+        <button class="btn-calculer" onclick="faireRecap()">Générer le récapitulatif</button>
+        <div class="resultats" id="resultats-recap" style="display:none"><div id="contenu-recap"></div>
+          <button class="btn-calculer" onclick="window.print()" style="margin-top:14px">🖨️ Imprimer ou enregistrer en PDF</button></div>
       </div>
 
     </main>
@@ -523,6 +589,7 @@
       <p>© 2026 Hango's Concept — Hango Kennedy</p>
     </footer>
 
+    <script src="btp-calculs.js"></script>
     <script>
       let pieceCount = 0;
       let porteCount = 0;
@@ -597,6 +664,10 @@
               <label>Nombre</label>
               <input type="number" class="baie-n" step="1" min="0" value="1" />
             </div>
+            <div class="input-groupe">
+              <label>Emplacement</label>
+              <select class="baie-e"><option value="ext">Mur extérieur</option><option value="int">Cloison intérieure</option></select>
+            </div>
           </div>
           <button class="btn-supprimer" onclick="supprimerElement('${id}')">✕ Supprimer</button>
         `;
@@ -608,216 +679,131 @@
         if (el) el.remove();
       }
 
-      // ======= CALCUL AGGLOS =======
+      // ======= OUTILS D'AFFICHAGE =======
+      const $ = id => document.getElementById(id);
+      const RES = {};
+      const fmt = (x, d = 1) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+      const carte = (val, unite) => `<div class="resultat-carte"><span class="valeur">${val}</span><span class="unite">${unite}</span></div>`;
+      function montrer(id, html) { $('grid-' + id).innerHTML = html; $('resultats-' + id).style.display = 'block'; }
+      function erreur(id, msg) { montrer(id, `<div class="avertissement" style="grid-column:1/-1">⚠️ ${msg}</div>`); }
+
+      // ======= LECTURE DES SAISIES =======
+      function lireAgglos() {
+        const baies = [];
+        document.querySelectorAll('#portes-container .piece-bloc, #fenetres-container .piece-bloc, #vides-container .piece-bloc').forEach(b => {
+          baies.push({ l: b.querySelector('.baie-l').value, h: b.querySelector('.baie-h').value, n: b.querySelector('.baie-n').value, empl: b.querySelector('.baie-e').value });
+        });
+        const pieces = [...document.querySelectorAll('#pieces-container .piece-bloc')].map(p => ({
+          l: p.querySelector('.piece-l').value, w: p.querySelector('.piece-w').value, p: p.querySelector('.piece-p').value }));
+        return BTP.agglos({
+          pieces, baies, hauteur: $('hauteur-murs').value, perimetreExt: $('perimetre-ext').value,
+          typeExt: $('type-ext').value, typeInt: $('type-int').value, pertesPct: $('agglos-pertes').value,
+          bloc: { h: $('bloc-h').value / 100, l: $('bloc-l').value / 100, joint: $('bloc-joint').value / 100 }
+        });
+      }
+
+      // ======= AGGLOS =======
       function calculerAgglos() {
-        let perimetreTotal = 0;
-        let surfaceSol = 0;
-
-        const pieces = document.querySelectorAll('#pieces-container .piece-bloc');
-        pieces.forEach(piece => {
-          const l = parseFloat(piece.querySelector('.piece-l').value) || 0;
-          const w = parseFloat(piece.querySelector('.piece-w').value) || 0;
-          const p = parseFloat(piece.querySelector('.piece-p').value) || 0;
-          if (p > 0) {
-            perimetreTotal += p;
-          } else {
-            perimetreTotal += 2 * (l + w);
-          }
-          surfaceSol += l * w;
-        });
-
-        const hauteur = parseFloat(document.getElementById('hauteur-murs').value) || 3;
-        let surfaceMurs = perimetreTotal * hauteur;
-        let surfaceBaiesPeinture = 0;
-
-        // Portes et fenêtres — déduites des agglos ET de la peinture
-        document.querySelectorAll('#portes-container .piece-bloc, #fenetres-container .piece-bloc').forEach(baie => {
-          const bl = parseFloat(baie.querySelector('.baie-l').value) || 0;
-          const bh = parseFloat(baie.querySelector('.baie-h').value) || 0;
-          const bn = parseFloat(baie.querySelector('.baie-n').value) || 1;
-          surfaceMurs -= bl * bh * bn;
-          surfaceBaiesPeinture += bl * bh * bn;
-        });
-
-        // Ouvertures vides — déduites des agglos UNIQUEMENT
-        document.querySelectorAll('#vides-container .piece-bloc').forEach(baie => {
-          const bl = parseFloat(baie.querySelector('.baie-l').value) || 0;
-          const bh = parseFloat(baie.querySelector('.baie-h').value) || 0;
-          const bn = parseFloat(baie.querySelector('.baie-n').value) || 1;
-          surfaceMurs -= bl * bh * bn;
-        });
-
-        if (surfaceMurs < 0) surfaceMurs = 0;
-
-        const nbAgglos = Math.ceil(surfaceMurs * 13);
-
-        // Stocker pour peinture et carrelage
-        window.surfaceMursCalculee = surfaceMurs;
-        window.surfaceBaiesPeintureCalculee = surfaceBaiesPeinture;
-        window.surfaceSolCalculee = surfaceSol;
-
-        const grid = document.getElementById('grid-agglos');
-        grid.innerHTML = `
-          <div class="resultat-carte">
-            <span class="valeur">${surfaceMurs.toFixed(1)}</span>
-            <span class="unite">m² de murs nets</span>
-          </div>
-          <div class="resultat-carte">
-            <span class="valeur">${nbAgglos.toLocaleString()}</span>
-            <span class="unite">agglos nécessaires</span>
-          </div>
-          <div class="resultat-carte">
-            <span class="valeur">${surfaceSol.toFixed(1)}</span>
-            <span class="unite">m² de surface au sol</span>
-          </div>
-        `;
-        document.getElementById('resultats-agglos').style.display = 'block';
+        try {
+          const r = lireAgglos(); RES.agglos = r;
+          montrer('agglos',
+            carte(fmt(r.sExt), 'm² de murs extérieurs nets') +
+            carte(fmt(r.sInt), 'm² de cloisons nettes (' + fmt(r.lCloisons) + ' m de long)') +
+            carte(r.nExt, 'agglos de ' + r.typeExt + ' cm (murs extérieurs)') +
+            carte(r.nInt, 'agglos de ' + r.typeInt + ' cm (cloisons)') +
+            (r.avertissements.length ? `<div class="avertissement" style="grid-column:1/-1">⚠️ ${r.avertissements.join(' ')}</div>` : '') +
+            `<p class="hyp">Hypothèses : ${fmt(r.parM2, 1)} agglos par m² (joints compris), pertes ${fmt(r.pertesPct, 0)} %. Murs extérieurs : ${fmt(r.pExt)} m de périmètre.</p>`);
+        } catch (e) { delete RES.agglos; erreur('agglos', e.message); }
       }
 
-      // ======= CALCUL BÉTON =======
+      // ======= BÉTON =======
+      function dosageAdapte() {
+        const t = BTP.DOSAGES[25];
+        return !($('dosage').value === '25' && +$('dos-ciment').value === t.ciment && +$('dos-sable').value === t.sable && +$('dos-gravier').value === t.gravier);
+      }
+      function statutDosage() {
+        const autre = $('dosage').value !== '25';
+        $('dosage-statut').innerHTML = autre ? '<b>Composition issue d\'une étude de formulation</b> à saisir ci-dessous.'
+          : (dosageAdapte() ? '<b>Dosage adapté</b> par rapport à la composition type (décision du conducteur ou de l\'ingénieur des travaux).' : '<b>Composition type BAEL 91 r99</b> pour fc28 = 25 MPa.');
+      }
+      function majDosage() {
+        if ($('dosage').value === '25') { const t = BTP.DOSAGES[25]; $('dos-ciment').value = t.ciment; $('dos-sable').value = t.sable; $('dos-gravier').value = t.gravier; }
+        statutDosage();
+      }
       function calculerBeton() {
-        let volumeTotal = 0;
-
-        const dl = parseFloat(document.getElementById('dalle-l').value) || 0;
-        const dw = parseFloat(document.getElementById('dalle-w').value) || 0;
-        const dep = parseFloat(document.getElementById('dalle-ep').value) || 0;
-        volumeTotal += dl * dw * dep;
-
-        // Poteaux rectangulaires
-        document.querySelectorAll('.poteau-bloc').forEach(bloc => {
-          const pl = parseFloat(bloc.querySelector('.poteau-l') ? bloc.querySelector('.poteau-l').value : 0) || 0;
-          const pw = parseFloat(bloc.querySelector('.poteau-w') ? bloc.querySelector('.poteau-w').value : 0) || 0;
-          const ph = parseFloat(bloc.querySelector('.poteau-h') ? bloc.querySelector('.poteau-h').value : 0) || 0;
-          const pn = parseFloat(bloc.querySelector('.poteau-n') ? bloc.querySelector('.poteau-n').value : 0) || 0;
-          volumeTotal += pl * pw * ph * pn;
-        });
-
-        // Poteau circulaire
-        const r = parseFloat(document.getElementById('poteau-circ-r').value) || 0;
-        const hc = parseFloat(document.getElementById('poteau-circ-h').value) || 0;
-        const nc = parseFloat(document.getElementById('poteau-circ-n').value) || 0;
-        volumeTotal += Math.PI * r * r * hc * nc;
-
-        // Chainage
-        const cw = parseFloat(document.getElementById('chainage-w').value) || 0;
-        const ch = parseFloat(document.getElementById('chainage-h').value) || 0;
-        const cld = parseFloat(document.getElementById('chainage-ld').value) || 0;
-        volumeTotal += cw * ch * cld;
-
-        // Linteaux
-        const lw = parseFloat(document.getElementById('linteau-w').value) || 0;
-        const lh = parseFloat(document.getElementById('linteau-h').value) || 0;
-        const lld = parseFloat(document.getElementById('linteau-ld').value) || 0;
-        volumeTotal += lw * lh * lld;
-
-        const nbSacs = Math.ceil(volumeTotal);
-        const brouettesGravier = Math.ceil(volumeTotal * 2);
-        const brouettesSable = Math.ceil(volumeTotal * 1);
-        const m3Gravier = (brouettesGravier * 0.06).toFixed(2);
-        const m3Sable = (brouettesSable * 0.06).toFixed(2);
-
-        const grid = document.getElementById('grid-beton');
-        grid.innerHTML = `
-          <div class="resultat-carte">
-            <span class="valeur">${volumeTotal.toFixed(2)}</span>
-            <span class="unite">m³ de béton total</span>
-          </div>
-          <div class="resultat-carte">
-            <span class="valeur">${nbSacs}</span>
-            <span class="unite">sacs de ciment 50kg</span>
-          </div>
-          <div class="resultat-carte">
-            <span class="valeur">${brouettesGravier}</span>
-            <span class="unite">brouettes de gravier (${m3Gravier} m³)</span>
-          </div>
-          <div class="resultat-carte">
-            <span class="valeur">${brouettesSable}</span>
-            <span class="unite">brouettes de sable (${m3Sable} m³)</span>
-          </div>
-        `;
-        document.getElementById('resultats-beton').style.display = 'block';
+        try {
+          const poteaux = [];
+          document.querySelectorAll('.poteau-bloc').forEach(b => {
+            if (b.querySelector('.poteau-l')) poteaux.push({ l: b.querySelector('.poteau-l').value, w: b.querySelector('.poteau-w').value, h: b.querySelector('.poteau-h').value, n: b.querySelector('.poteau-n').value });
+          });
+          const r = BTP.beton({
+            dalle: { l: $('dalle-l').value, w: $('dalle-w').value, ep: $('dalle-ep').value }, poteaux,
+            circ: { r: $('poteau-circ-r').value, h: $('poteau-circ-h').value, n: $('poteau-circ-n').value },
+            chainage: { w: $('chainage-w').value, h: $('chainage-h').value, ld: $('chainage-ld').value },
+            linteau: { w: $('linteau-w').value, h: $('linteau-h').value, ld: $('linteau-ld').value },
+            dosage: { ciment: $('dos-ciment').value, sable: $('dos-sable').value, gravier: $('dos-gravier').value },
+            pertesPct: $('beton-pertes').value, brouetteL: $('brouette').value
+          });
+          r.statut = $('dosage-statut').innerText; RES.beton = r;
+          montrer('beton',
+            carte(fmt(r.vTheo, 2), 'm³ de béton (volume théorique)') +
+            carte(fmt(r.vAppro, 2), 'm³ à approvisionner (pertes ' + fmt(r.pertesPct, 0) + ' %)') +
+            carte(r.sacs, 'sacs de ciment de 50 kg') +
+            carte(fmt(r.sableM3, 2), 'm³ de sable (≈ ' + r.brouettesSable + ' brouettes)') +
+            carte(fmt(r.gravierM3, 2), 'm³ de gravier (≈ ' + r.brouettesGravier + ' brouettes)') +
+            `<p class="hyp">Détail : ${r.detail.map(d => d.nom + ' ' + fmt(d.vol, 2) + ' m³').join(' · ')}. ${r.statut} Ciment ${fmt(r.cimentKgM3, 0)} kg/m³, brouette de ${fmt(r.brouetteL, 0)} L.</p>`);
+        } catch (e) { delete RES.beton; erreur('beton', e.message); }
       }
 
-      // ======= CALCUL PEINTURE =======
+      // ======= PEINTURE =======
       function calculerPeinture() {
-        const surfaceMurs = window.surfaceMursCalculee || 0;
-        const surfaceBaies = window.surfaceBaiesPeintureCalculee || 0;
-        const surfacePlafond = parseFloat(document.getElementById('surface-plafond').value) || 0;
-        const couches = parseInt(document.getElementById('nb-couches').value) || 2;
-
-        // Surface murs à peindre = murs nets + baies portes/fenêtres (cadres) x 2 faces
-        const surfaceMursPeinture = (surfaceMurs + surfaceBaies) * 2;
-        const surfaceTotale = (surfaceMursPeinture + surfacePlafond) * couches;
-        const litres = Math.ceil(surfaceTotale / 10);
-        const pots4L = Math.ceil(litres / 4);
-        const pots10L = Math.ceil(litres / 10);
-
-        const avertMurs = surfaceMurs === 0
-          ? '<p style="color:rgba(255,255,255,0.8); font-size:13px; margin-bottom:15px;">⚠️ Calculez d\'abord les agglos pour obtenir la surface des murs automatiquement.</p>'
-          : '';
-
-        const grid = document.getElementById('grid-peinture');
-        grid.innerHTML = `
-          ${avertMurs}
-          <div class="resultat-carte">
-            <span class="valeur">${surfaceMursPeinture.toFixed(1)}</span>
-            <span class="unite">m² de murs à peindre</span>
-          </div>
-          <div class="resultat-carte">
-            <span class="valeur">${surfacePlafond.toFixed(1)}</span>
-            <span class="unite">m² de plafond</span>
-          </div>
-          <div class="resultat-carte">
-            <span class="valeur">${litres}</span>
-            <span class="unite">litres (${couches} couches)</span>
-          </div>
-          <div class="resultat-carte">
-            <span class="valeur">${pots4L}</span>
-            <span class="unite">pots de 4L</span>
-          </div>
-          <div class="resultat-carte">
-            <span class="valeur">${pots10L}</span>
-            <span class="unite">pots de 10L</span>
-          </div>
-        `;
-        document.getElementById('resultats-peinture').style.display = 'block';
+        try {
+          const a = lireAgglos(); RES.agglos = a;
+          const r = BTP.peinture({ agglos: a, plafond: $('surface-plafond').value, couches: $('nb-couches').value,
+            rendement: $('rendement').value, pertesPct: $('peinture-pertes').value, peindreExt: $('peindre-ext').value === '1' });
+          RES.peinture = r;
+          montrer('peinture',
+            carte(fmt(r.sInt), 'm² de murs intérieurs') +
+            (r.sExt > 0 ? carte(fmt(r.sExt), 'm² de murs extérieurs') : '') +
+            carte(fmt(r.plafond), 'm² de plafond') +
+            carte(r.litres, 'litres (' + r.couches + ' couches)') +
+            carte(r.pots4, 'pots de 4 L, ou') + carte(r.pots10, 'pots de 10 L') +
+            `<p class="hyp">Hypothèses : ${fmt(r.rendement)} m²/L par couche, pertes ${fmt(r.pertesPct, 0)} %. Les ouvertures sont retirées des surfaces.</p>`);
+        } catch (e) { delete RES.peinture; erreur('peinture', e.message); }
       }
 
-      // ======= CALCUL CARRELAGE =======
+      // ======= CARRELAGE =======
       function calculerCarrelage() {
-        const surfaceSol = window.surfaceSolCalculee || 0;
-        const surfaceAvecMarge = surfaceSol * 1.10;
-        const nbPaquets = Math.ceil(surfaceAvecMarge / 1.44);
-        const nbCarreaux = nbPaquets * 4;
+        try {
+          let surface = $('carr-surface').value;
+          if (!(parseFloat(surface) > 0)) { const a = lireAgglos(); RES.agglos = a; surface = a.surfaceSol; }
+          const r = BTP.carrelage({ surface, carreauL: $('carr-l').value, carreauW: $('carr-w').value, parCarton: $('carr-n').value, pertesPct: $('carr-pertes').value });
+          RES.carrelage = r;
+          montrer('carrelage',
+            carte(fmt(r.surface), 'm² à carreler') +
+            carte(fmt(r.besoin), 'm² avec ' + fmt(r.pertesPct, 0) + ' % de pertes') +
+            carte(r.cartons, 'cartons de ' + fmt(r.surfCarton, 2) + ' m²') +
+            carte(r.carreaux, 'carreaux au total'));
+        } catch (e) { delete RES.carrelage; erreur('carrelage', e.message); }
+      }
 
-        const avertSol = surfaceSol === 0
-          ? '<p style="color:rgba(255,255,255,0.8); font-size:13px; margin-bottom:15px;">⚠️ Calculez d\'abord les agglos pour obtenir la surface au sol automatiquement.</p>'
-          : '';
-
-        const grid = document.getElementById('grid-carrelage');
-        grid.innerHTML = `
-          ${avertSol}
-          <div class="resultat-carte">
-            <span class="valeur">${surfaceSol.toFixed(1)}</span>
-            <span class="unite">m² de surface au sol</span>
-          </div>
-          <div class="resultat-carte">
-            <span class="valeur">${surfaceAvecMarge.toFixed(1)}</span>
-            <span class="unite">m² avec marge 10%</span>
-          </div>
-          <div class="resultat-carte">
-            <span class="valeur">${nbPaquets}</span>
-            <span class="unite">paquets de carreaux 40x40</span>
-          </div>
-          <div class="resultat-carte">
-            <span class="valeur">${nbCarreaux}</span>
-            <span class="unite">carreaux au total</span>
-          </div>
-        `;
-        document.getElementById('resultats-carrelage').style.display = 'block';
+      // ======= RÉCAPITULATIF =======
+      function faireRecap() {
+        const l = [];
+        const a = RES.agglos, b = RES.beton, p = RES.peinture, c = RES.carrelage;
+        if (a) { l.push(['Agglos murs extérieurs (' + a.typeExt + ' cm)', a.nExt, 'agglos']); l.push(['Agglos cloisons (' + a.typeInt + ' cm)', a.nInt, 'agglos']); }
+        if (b) { l.push(['Béton à approvisionner', fmt(b.vAppro, 2), 'm³']); l.push(['Ciment (' + fmt(b.cimentKgM3, 0) + ' kg/m³ ; ' + b.statut.replace(/\.$/, '').toLowerCase() + ')', b.sacs, 'sacs de 50 kg']); l.push(['Sable', fmt(b.sableM3, 2), 'm³']); l.push(['Gravier', fmt(b.gravierM3, 2), 'm³']); }
+        if (p) l.push(['Peinture (' + p.couches + ' couches)', p.litres, 'litres']);
+        if (c) { l.push(['Carrelage', c.cartons, 'cartons']); l.push(['Carreaux', c.carreaux, 'carreaux']); }
+        const nom = $('nom-projet').value.trim() || 'Projet sans nom';
+        $('contenu-recap').innerHTML = l.length
+          ? `<h3>${nom.replace(/</g, '&lt;')}</h3><p class="outil-intro">Quantités calculées avec les dosages et hypothèses saisis, à valider par le conducteur ou l\'ingénieur des travaux. Estimation indicative du ${new Date().toLocaleDateString('fr-FR')}. Hango's Concept, BTP Suite.</p><table class="recap-table"><tr><th>Matériau</th><th>Quantité</th><th>Unité</th></tr>${l.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</table>`
+          : '<div class="avertissement">⚠️ Lancez d\'abord au moins un calcul ci-dessus.</div>';
+        $('resultats-recap').style.display = 'block';
       }
 
       window.onload = function() {
+        statutDosage();
         ajouterPiece();
         ajouterPiece();
       };
