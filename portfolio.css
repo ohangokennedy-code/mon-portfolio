@@ -30,6 +30,10 @@ nav a:hover,nav a.actif{background:rgba(255,255,255,.1);color:#fff}
 @keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
 .hero.plein::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,rgba(6,16,28,.96) 8%,rgba(6,16,28,.72) 48%,rgba(6,16,28,.35)),radial-gradient(500px circle at var(--mx,70%) var(--my,30%),rgba(240,134,26,.16),transparent 70%)}
 .hero.plein::after{content:"";position:absolute;inset:0;z-index:1;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+.hero-3d{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-3d canvas{width:100%;height:100%;display:block}
+.hero.avec3d .hero-bg{opacity:.16;transition:opacity 1.2s}
+.hero.avec3d::before{background:linear-gradient(100deg,rgba(6,16,28,.9) 6%,rgba(6,16,28,.45) 50%,rgba(6,16,28,.1)),radial-gradient(500px circle at var(--mx,70%) var(--my,30%),rgba(240,134,26,.14),transparent 70%)}
 .hero-in{position:relative;z-index:2}
 .kicker{font:600 .95rem 'Montserrat',sans-serif;color:var(--orange);letter-spacing:.04em;margin-bottom:18px}
 .hero.plein h1{font-size:clamp(2.7rem,10.5vw,7.4rem);font-weight:800;letter-spacing:-.035em;line-height:.98}
@@ -136,3 +140,6 @@ footer img{height:36px;width:auto;border-radius:3px}
 #zoom img{max-width:100%;max-height:100%;object-fit:contain;animation:fondu .3s both}
 #zoom button{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--border);background:rgba(255,255,255,.1);color:#fff;font-size:1.4rem;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.ligne>span,.hero.plein .desc,.hero.plein .boutons,.planche{transform:none;opacity:1}.js .rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+.fiche,.boite{transform-style:preserve-3d}
+@media(max-width:700px){.hero.avec3d .planche{display:none}}

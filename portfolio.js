@@ -44,3 +44,22 @@ const hero = document.querySelector('.hero.plein');
 if (hero && !reduit && matchMedia('(pointer: fine)').matches) {
   hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
 }
+
+// Maquette 3D de l'accueil : chargée après la page, seulement si l'appareil la supporte
+(function () {
+  if (!hero || reduit) return;
+  let ok = false;
+  try { const c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+  if (!ok || (navigator.deviceMemory && navigator.deviceMemory < 2) || (navigator.connection && navigator.connection.saveData)) { hero.classList.add('sans3d'); return; }
+  addEventListener('load', () => import('./hero3d.min.js').catch(() => hero.classList.add('sans3d')));
+})();
+// Inclinaison 3D des cartes au pointeur (ordinateur)
+if (!reduit && matchMedia('(pointer: fine)').matches) {
+  document.querySelectorAll('.fiche,.boite').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.style.transition = 'transform .12s'; c.style.transform = `perspective(900px) rotateX(${(-y * 9).toFixed(2)}deg) rotateY(${(x * 11).toFixed(2)}deg) translateY(-5px)`;
+    });
+    c.addEventListener('pointerleave', () => { c.style.transition = ''; c.style.transform = ''; });
+  });
+}
