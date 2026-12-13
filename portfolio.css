@@ -1,4 +1,9 @@
-/* Hango's Concept : site immersif (sombre, plein écran, mouvements légers sans WebGL) */
+/* Hango's Concept : site immersif */
+@font-face{font-family:'Montserrat';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/montserrat-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:800;font-style:normal;font-display:swap;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format('woff2')}
+
 :root{--navy:#0f2942;--bg:#06101c;--bg2:#0a1a2b;--line:#5aa2ea;--ink:#eaf1f8;--muted:#9fb3c8;--orange:#f0861a;--glass:rgba(255,255,255,.055);--border:rgba(255,255,255,.12);--r:6px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--bg)}

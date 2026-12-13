@@ -45,13 +45,16 @@ if (hero && !reduit && matchMedia('(pointer: fine)').matches) {
   hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); hero.style.setProperty('--mx', (e.clientX - r.left) + 'px'); hero.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
 }
 
-// Maquette 3D de l'accueil : chargée après la page, seulement si l'appareil la supporte
+// Maquette 3D de l'accueil : chargée quand le navigateur est au repos, seulement si l'appareil et la connexion le permettent
 (function () {
   if (!hero || reduit) return;
   let ok = false;
   try { const c = document.createElement('canvas'); ok = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
-  if (!ok || (navigator.deviceMemory && navigator.deviceMemory < 2) || (navigator.connection && navigator.connection.saveData)) { hero.classList.add('sans3d'); return; }
-  addEventListener('load', () => import('./hero3d.min.js').catch(() => hero.classList.add('sans3d')));
+  const cx = navigator.connection || {}, lente = cx.saveData || ['slow-2g', '2g', '3g'].includes(cx.effectiveType);
+  if (!ok || lente || (navigator.deviceMemory && navigator.deviceMemory < 2) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency < 2)) { hero.classList.add('sans3d'); return; }
+  const lancer = () => import('./hero3d.min.js').catch(() => hero.classList.add('sans3d'));
+  const attendre = () => ('requestIdleCallback' in window ? requestIdleCallback(lancer, { timeout: 2500 }) : setTimeout(lancer, 800));
+  if (document.readyState === 'complete') attendre(); else addEventListener('load', attendre);
 })();
 // Inclinaison 3D des cartes au pointeur (ordinateur)
 if (!reduit && matchMedia('(pointer: fine)').matches) {

@@ -10,11 +10,10 @@
 <meta property="og:description" content="Dessinateur-projeteur à Abidjan. Découvrez mes projets.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ohangokennedy-code.github.io/mon-portfolio/rendu3.jpg">
-<link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="portfolio.css">
+<link rel="icon" href="logo-sm.png">
+<link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="portfolio.min.css">
 <script>document.documentElement.classList.add("js")</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R582NB30T5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-R582NB30T5');</script>
@@ -22,13 +21,13 @@
 <body>
 <a class="wa" href="https://wa.me/2250564606742" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">💬</a>
 <header><div class="wrap bar">
-<a class="marque" href="#accueil"><img src="logo.png" alt="Logo Hango's Concept">Hango's Concept</a>
+<a class="marque" href="#accueil"><img src="logo-sm.png" width="67" height="38" alt="Logo Hango's Concept">Hango's Concept</a>
 <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
 <nav id="menu"><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#competences">Compétences</a><a href="#formations">Formations</a><a href="#projets">Projets</a><a href="#btp-suite">BTP Suite</a><a href="#contact">Contact</a></nav>
 </div></header>
 <div id="progres"></div>
 <section class="hero plein" id="accueil">
-<div class="hero-bg" aria-hidden="true"><img src="rendu3.jpg" alt="" fetchpriority="high"></div>
+<div class="hero-bg" aria-hidden="true"><img src="rendu3-hero.webp" width="1280" height="720" alt="" fetchpriority="high" decoding="async"></div>
 <div class="hero-3d" aria-hidden="true"></div>
 <div class="wrap hero-in">
 <p class="kicker">Hango's Concept · Abidjan</p>
@@ -41,14 +40,14 @@
 <div class="cartouche">
 <div><span>Entreprise</span><b>Hango's Concept</b></div><div><span>Fonction</span><b>Dessinateur-projeteur</b></div>
 <div><span>Lieu</span><b>Abidjan, Côte d'Ivoire</b></div><div><span>Logiciels</span><b>ArchiCAD, AutoCAD, Twinmotion</b></div>
-</div><p class="legende">Maquette 3D illustrative</p></aside>
+</div></aside>
 <a class="defile" href="#apropos">Défiler</a>
 </section>
 <div class="marquee" aria-hidden="true"><div class="piste"><span>ArchiCAD</span><span>AutoCAD</span><span>Twinmotion</span><span>Camtasia</span><span>BIM</span><span>Rendus 3D</span><span>Devis et métrés</span><span>BTP Suite</span><span>IA dans le BTP</span><span>ArchiCAD</span><span>AutoCAD</span><span>Twinmotion</span><span>Camtasia</span><span>BIM</span><span>Rendus 3D</span><span>Devis et métrés</span><span>BTP Suite</span><span>IA dans le BTP</span></div></div>
 <main>
 <section class="bloc" id="apropos"><div class="wrap">
 <h2 class="titre rv">À propos</h2>
-<div class="apropos rv"><img src="photo.jpg" alt="Portrait de Hango Kennedy">
+<div class="apropos rv"><img src="photo.webp" width="360" height="640" alt="Portrait de Hango Kennedy" loading="lazy" decoding="async">
 <p>Dessinateur-projeteur diplômé d'un BTS en génie civil, option bâtiment, je transforme vos projets de construction en plans techniques précis, estimations détaillées et visualisations 3D immersives. Méticuleux et investi dans chaque livrable, j'interviens auprès des particuliers et des professionnels, de la conception à la remise des dossiers. Basé à Abidjan, je dispense aussi des formations en logiciels de bureautique et de bâtiment : AutoCAD, ArchiCAD, Twinmotion et Microsoft Office.</p></div>
 </div></section>
 <section class="bloc alt" id="services"><div class="wrap"><h2 class="titre rv">Mes services</h2><div class="grille rv"><div class="boite"><h3>Génie civil</h3><ul><li>Plans 2D techniques</li><li>Estimations de coûts</li><li>Devis quantitatifs</li><li>Conseils chantier</li><li>Suivi technique</li></ul></div><div class="boite"><h3>Visualisation</h3><ul><li>Rendus 3D photoréalistes</li><li>Animations vidéo</li><li>Modélisation BIM</li><li>Présentations immobilières</li></ul></div><div class="boite"><h3>Solutions numériques</h3><ul><li>Outils Excel automatisés</li><li>Tableaux de suivi chantier</li><li>Sites vitrines BTP</li><li>Gestion documentaire</li></ul></div><div class="boite"><h3>IA dans le BTP</h3><ul><li>Installation et configuration de serveurs MCP pour AutoCAD, ArchiCAD et Revit</li><li>Automatisation de tâches de dessin et de métré</li><li>Formation aux outils IA pour les professionnels du bâtiment</li></ul></div></div></div></section>
@@ -71,19 +70,19 @@
 <div class="filtres" role="group" aria-label="Filtrer les projets">
 <button data-f="tout" aria-pressed="true">Tout</button><button data-f="video" aria-pressed="false">Animations vidéo</button><button data-f="rendu" aria-pressed="false">Rendus 3D</button><button data-f="plan" aria-pressed="false">Plans 2D</button><button data-f="devis" aria-pressed="false">Devis</button></div>
 <div class="projets rv">
-<article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=_Y7qx12xeio" target="_blank" rel="noopener"><img class="vue" src="video1.jpg" alt="Villa duplex à Assinie" loading="lazy"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Villa duplex à Assinie</h3><p>Villa duplex épurée aux touches bois africaines, avec des espaces de vie généreux pensés pour le confort et l'identité culturelle du client.</p><a class="lien" href="https://www.youtube.com/watch?v=_Y7qx12xeio" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
-<article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=3iq2oxbuSQg" target="_blank" rel="noopener"><img class="vue" src="video2.jpg" alt="Résidence duplex à Doropo" loading="lazy"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Résidence duplex à Doropo</h3><p>Résidence duplex avec parking, piscine et préau : une réalisation complète alliant esthétique moderne et fonctionnalité.</p><a class="lien" href="https://www.youtube.com/watch?v=3iq2oxbuSQg" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
-<article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=-VTdKG5i5l0" target="_blank" rel="noopener"><img class="vue" src="video3.jpg" alt="Espace plein air à Séguéla" loading="lazy"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Espace plein air à Séguéla</h3><p>Reconversion d'un espace existant en lieu de détente multifonctionnel : restauration, boissons et projection vidéo sur mur existant.</p><a class="lien" href="https://www.youtube.com/watch?v=-VTdKG5i5l0" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
-<article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=8Hbu-ckBBEo" target="_blank" rel="noopener"><img class="vue" src="video4.jpg" alt="Villa basse de type F4" loading="lazy"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Villa basse de type F4</h3><p>Villa F4 spacieuse et élégante, avec de nombreuses chambres lumineuses dans un cadre de vie moderne.</p><a class="lien" href="https://www.youtube.com/watch?v=8Hbu-ckBBEo" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
-<article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu1.jpg" alt="Mosquée AEEMCI Bouna" loading="lazy" data-zoom="rendu1.jpg"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Mosquée AEEMCI Bouna</h3><p>Démonstration gratuite pour une communauté à budget limité qui voulait visualiser son projet d'enceinte avant construction.</p></div></article>
-<article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu2.jpg" alt="Immeuble R+2" loading="lazy" data-zoom="rendu2.jpg"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Immeuble R+2</h3><p>Immeuble locatif qui optimise chaque m² du terrain, avec des pièces bien proportionnées pour la rentabilité du client.</p></div></article>
-<article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu3.jpg" alt="Villa basse de type F4" loading="lazy" data-zoom="rendu3.jpg"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Villa basse de type F4</h3><p>Villa F4 au design moderne, qui allie élégance architecturale et confort de vie.</p></div></article>
-<article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu4.jpg" alt="Résidence duplex" loading="lazy" data-zoom="rendu4.jpg"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Résidence duplex</h3><p>Rendu photoréaliste complémentaire à l'animation vidéo, pour une présentation complète au client.</p></div></article>
-<article class="fiche rv" data-cat="plan"><span class="cadre"><img class="vue" src="plan1.jpg" alt="Villa basse de type F2" loading="lazy" data-zoom="plan1.jpg"></span><div class="corps"><span class="type">Plan 2D</span><h3>Villa basse de type F2</h3><p>Plans d'exécution complets : fondations, élévations, coupes et détails constructifs.</p></div></article>
-<article class="fiche rv" data-cat="plan"><span class="cadre"><img class="vue" src="plan2.jpg" alt="Villa duplex" loading="lazy" data-zoom="plan2.jpg"></span><div class="corps"><span class="type">Plan 2D</span><h3>Villa duplex</h3><p>Plans d'exécution d'une villa duplex : organisation spatiale optimisée et respect des normes locales.</p></div></article>
-<article class="fiche rv" data-cat="devis"><span class="cadre"><img class="vue" src="devis1.jpg" alt="Villa basse de type F2" loading="lazy" data-zoom="devis1.jpg"></span><div class="corps"><span class="type">Devis</span><h3>Villa basse de type F2</h3><p>Estimation détaillée par poste (gros œuvre, second œuvre, finitions) pour planifier le budget avec précision.</p></div></article>
-<article class="fiche rv" data-cat="devis"><span class="cadre"><img class="vue" src="devis2.jpg" alt="Immeuble R+1" loading="lazy" data-zoom="devis2.jpg"></span><div class="corps"><span class="type">Devis</span><h3>Immeuble R+1</h3><p>Quantitatif complet d'un immeuble locatif : métrés précis et chiffrage détaillé pour l'investisseur.</p></div></article>
-<article class="fiche rv" data-cat="devis"><span class="cadre"><img class="vue" src="devis3.jpg" alt="Clôture parc à bétail" loading="lazy" data-zoom="devis3.jpg"></span><div class="corps"><span class="type">Devis</span><h3>Clôture parc à bétail</h3><p>Estimation technique d'une clôture : matériaux, quantités et coûts adaptés au budget et au contexte rural.</p></div></article>
+<article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=_Y7qx12xeio" target="_blank" rel="noopener"><img class="vue" src="video1-sm.webp" width="640" height="400" alt="Villa duplex à Assinie" loading="lazy" decoding="async"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Villa duplex à Assinie</h3><p>Villa duplex épurée aux touches bois africaines, avec des espaces de vie généreux pensés pour le confort et l'identité culturelle du client.</p><a class="lien" href="https://www.youtube.com/watch?v=_Y7qx12xeio" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
+<article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=3iq2oxbuSQg" target="_blank" rel="noopener"><img class="vue" src="video2-sm.webp" width="640" height="400" alt="Résidence duplex à Doropo" loading="lazy" decoding="async"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Résidence duplex à Doropo</h3><p>Résidence duplex avec parking, piscine et préau : une réalisation complète alliant esthétique moderne et fonctionnalité.</p><a class="lien" href="https://www.youtube.com/watch?v=3iq2oxbuSQg" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
+<article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=-VTdKG5i5l0" target="_blank" rel="noopener"><img class="vue" src="video3-sm.webp" width="640" height="400" alt="Espace plein air à Séguéla" loading="lazy" decoding="async"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Espace plein air à Séguéla</h3><p>Reconversion d'un espace existant en lieu de détente multifonctionnel : restauration, boissons et projection vidéo sur mur existant.</p><a class="lien" href="https://www.youtube.com/watch?v=-VTdKG5i5l0" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
+<article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=8Hbu-ckBBEo" target="_blank" rel="noopener"><img class="vue" src="video4-sm.webp" width="640" height="400" alt="Villa basse de type F4" loading="lazy" decoding="async"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Villa basse de type F4</h3><p>Villa F4 spacieuse et élégante, avec de nombreuses chambres lumineuses dans un cadre de vie moderne.</p><a class="lien" href="https://www.youtube.com/watch?v=8Hbu-ckBBEo" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
+<article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu1-sm.webp" width="640" height="400" alt="Mosquée AEEMCI Bouna" loading="lazy" decoding="async" data-zoom="rendu1.webp"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Mosquée AEEMCI Bouna</h3><p>Démonstration gratuite pour une communauté à budget limité qui voulait visualiser son projet d'enceinte avant construction.</p></div></article>
+<article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu2-sm.webp" width="640" height="400" alt="Immeuble R+2" loading="lazy" decoding="async" data-zoom="rendu2.webp"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Immeuble R+2</h3><p>Immeuble locatif qui optimise chaque m² du terrain, avec des pièces bien proportionnées pour la rentabilité du client.</p></div></article>
+<article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu3-sm.webp" width="640" height="400" alt="Villa basse de type F4" loading="lazy" decoding="async" data-zoom="rendu3.webp"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Villa basse de type F4</h3><p>Villa F4 au design moderne, qui allie élégance architecturale et confort de vie.</p></div></article>
+<article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu4-sm.webp" width="640" height="400" alt="Résidence duplex" loading="lazy" decoding="async" data-zoom="rendu4.webp"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Résidence duplex</h3><p>Rendu photoréaliste complémentaire à l'animation vidéo, pour une présentation complète au client.</p></div></article>
+<article class="fiche rv" data-cat="plan"><span class="cadre"><img class="vue" src="plan1-sm.webp" width="640" height="400" alt="Villa basse de type F2" loading="lazy" decoding="async" data-zoom="plan1.webp"></span><div class="corps"><span class="type">Plan 2D</span><h3>Villa basse de type F2</h3><p>Plans d'exécution complets : fondations, élévations, coupes et détails constructifs.</p></div></article>
+<article class="fiche rv" data-cat="plan"><span class="cadre"><img class="vue" src="plan2-sm.webp" width="640" height="400" alt="Villa duplex" loading="lazy" decoding="async" data-zoom="plan2.webp"></span><div class="corps"><span class="type">Plan 2D</span><h3>Villa duplex</h3><p>Plans d'exécution d'une villa duplex : organisation spatiale optimisée et respect des normes locales.</p></div></article>
+<article class="fiche rv" data-cat="devis"><span class="cadre"><img class="vue" src="devis1-sm.webp" width="640" height="400" alt="Villa basse de type F2" loading="lazy" decoding="async" data-zoom="devis1.webp"></span><div class="corps"><span class="type">Devis</span><h3>Villa basse de type F2</h3><p>Estimation détaillée par poste (gros œuvre, second œuvre, finitions) pour planifier le budget avec précision.</p></div></article>
+<article class="fiche rv" data-cat="devis"><span class="cadre"><img class="vue" src="devis2-sm.webp" width="640" height="400" alt="Immeuble R+1" loading="lazy" decoding="async" data-zoom="devis2.webp"></span><div class="corps"><span class="type">Devis</span><h3>Immeuble R+1</h3><p>Quantitatif complet d'un immeuble locatif : métrés précis et chiffrage détaillé pour l'investisseur.</p></div></article>
+<article class="fiche rv" data-cat="devis"><span class="cadre"><img class="vue" src="devis3-sm.webp" width="640" height="400" alt="Clôture parc à bétail" loading="lazy" decoding="async" data-zoom="devis3.webp"></span><div class="corps"><span class="type">Devis</span><h3>Clôture parc à bétail</h3><p>Estimation technique d'une clôture : matériaux, quantités et coûts adaptés au budget et au contexte rural.</p></div></article>
 </div></div></section>
 <section class="bloc alt" id="contact"><div class="wrap"><h2 class="titre rv">Contact</h2>
 <div class="contact rv">
@@ -101,8 +100,8 @@
 <button class="btn" type="submit">Envoyer le message</button>
 </form></div></div></section>
 </main>
-<footer><div class="wrap"><img src="logo.png" alt="Logo Hango's Concept"><span>Hango's Concept, Hango Kennedy</span><span>© 2026, Abidjan</span></div></footer>
+<footer><div class="wrap"><img src="logo-sm.png" width="67" height="38" alt="Logo Hango's Concept"><span>Hango's Concept, Hango Kennedy</span><span>© 2026, Abidjan</span></div></footer>
 <div id="zoom" role="dialog" aria-label="Image agrandie"><img alt=""><button type="button" aria-label="Fermer">×</button></div>
-<script src="portfolio.js"></script>
+<script src="portfolio.min.js" defer></script>
 </body>
 </html>
