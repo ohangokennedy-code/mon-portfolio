@@ -3,105 +3,482 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hango's Concept | Dessinateur-projeteur à Abidjan</title>
-<meta name="description" content="Plans 2D, rendus 3D, animations vidéo, devis et outils numériques BTP à Abidjan. Portfolio de Hango Kennedy, dessinateur-projeteur.">
+<title>Hango's Concept | Dessinateur-projeteur à Abidjan — Plans 2D, 3D, Devis 48 h</title>
+<meta name="description" content="Hango Kennedy (Hango's Concept), dessinateur-projeteur à Abidjan : plans 2D d'exécution, rendus 3D, animations vidéo, devis DQE + déboursé sec livré en 48 h, formations BTP et BTP Suite.">
 <meta name="theme-color" content="#06101c">
-<meta property="og:title" content="Hango's Concept | Plans, rendus 3D et devis BTP">
-<meta property="og:description" content="Dessinateur-projeteur à Abidjan. Découvrez mes projets.">
+<link rel="canonical" href="https://ohangokennedy-code.github.io/mon-portfolio/">
+<meta property="og:site_name" content="Hango's Concept">
+<meta property="og:locale" content="fr_CI">
+<meta property="og:title" content="Hango's Concept | Dessinateur-projeteur à Abidjan">
+<meta property="og:description" content="Plans 2D d'exécution, rendus 3D, devis DQE + déboursé sec livré en 48 h et outils numériques BTP en Côte d'Ivoire.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://ohangokennedy-code.github.io/mon-portfolio/rendu3.jpg">
+<meta property="og:url" content="https://ohangokennedy-code.github.io/mon-portfolio/">
+<meta property="og:image" content="https://ohangokennedy-code.github.io/mon-portfolio/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hango's Concept | Dessinateur-projeteur à Abidjan">
+<meta name="twitter:description" content="Plans 2D d'exécution, rendus 3D, devis DQE en 48 h et BTP Suite en Côte d'Ivoire.">
+<meta name="twitter:image" content="https://ohangokennedy-code.github.io/mon-portfolio/og-cover.jpg">
 <link rel="icon" href="logo-sm.png">
 <link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="portfolio.min.css">
 <script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Hango's Concept — Hango Kennedy",
+  "description": "Dessinateur-projeteur à Abidjan : plans 2D d'exécution, rendus 3D, animations vidéo, devis DQE et déboursé sec livrés en 48 h, formations BTP et solutions IA dans le bâtiment.",
+  "url": "https://ohangokennedy-code.github.io/mon-portfolio/",
+  "image": "https://ohangokennedy-code.github.io/mon-portfolio/og-cover.jpg",
+  "logo": "https://ohangokennedy-code.github.io/mon-portfolio/logo-sm.png",
+  "telephone": ["+2250564606742", "+2250712682310"],
+  "email": "ohangokennedy@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Abidjan",
+    "addressCountry": "CI"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "Côte d'Ivoire"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Services BTP Hango's Concept",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Plans 2D d'exécution" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Rendus 3D et animation vidéo" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Devis DQE et déboursé sec livré en 48 h" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pack projet complet (plans, 3D et devis)" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Formations AutoCAD, ArchiCAD, Twinmotion, Office et IA" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "IA dans le BTP et serveurs MCP AutoCAD, ArchiCAD, Revit" } }
+    ]
+  }
+}
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-R582NB30T5"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-R582NB30T5');</script>
 </head>
 <body>
-<a class="wa" href="https://wa.me/2250564606742" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">💬</a>
-<header><div class="wrap bar">
-<a class="marque" href="#accueil"><img src="logo-sm.png" width="67" height="38" alt="Logo Hango's Concept">Hango's Concept</a>
-<button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
-<nav id="menu"><a href="#apropos">À propos</a><a href="#services">Services</a><a href="#competences">Compétences</a><a href="#formations">Formations</a><a href="#projets">Projets</a><a href="#btp-suite">BTP Suite</a><a href="#contact">Contact</a></nav>
-</div></header>
-<div id="progres"></div>
+<button id="haut" type="button" aria-label="Retour en haut">↑</button>
+<a class="wa" href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20souhaite%20discuter%20de%20mon%20projet%20de%20construction." target="_blank" rel="noopener" data-offre="bouton_flottant" aria-label="Écrire sur WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A11.9 11.9 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5ZM12 22a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2c2.7 0 5.2 1 7.1 2.9A9.9 9.9 0 0 1 22 12c0 5.5-4.5 10-10 10Zm5.5-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="marque" href="#accueil"><img src="logo-sm.png" width="67" height="38" alt="Logo Hango's Concept">Hango's Concept</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Navigation principale">
+      <a href="#offres">Offres</a>
+      <a href="#methode">Comment ça marche</a>
+      <a href="#projets">Projets</a>
+      <a href="btp-suite.html">BTP Suite</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="estimation.html">Estimer mon projet</a>
+    </nav>
+  </div>
+</header>
+<div id="progres" aria-hidden="true"></div>
+
 <section class="hero plein" id="accueil">
-<div class="hero-bg" aria-hidden="true"><img src="rendu3-hero.webp" width="1280" height="720" alt="" fetchpriority="high" decoding="async"></div>
-<div class="hero-3d" aria-hidden="true"></div>
-<div class="wrap hero-in">
-<p class="kicker">Hango's Concept · Abidjan</p>
-<h1><span class="ligne"><span>Dessinateur</span></span><span class="ligne"><span>projeteur</span></span></h1>
-<p class="sous">Créateur de solutions numériques BTP</p>
-<p class="desc">J'aide particuliers, PME et porteurs de projets à moderniser leurs travaux grâce au génie civil, au design technique et aux outils digitaux.</p>
-<div class="boutons"><a class="btn" href="#projets">Voir mes projets</a><a class="btn vide" href="btp-suite.html">Découvrir la BTP Suite</a></div>
-</div>
-<aside class="planche">
-<div class="cartouche">
-<div><span>Entreprise</span><b>Hango's Concept</b></div><div><span>Fonction</span><b>Dessinateur-projeteur</b></div>
-<div><span>Lieu</span><b>Abidjan, Côte d'Ivoire</b></div><div><span>Logiciels</span><b>ArchiCAD, AutoCAD, Twinmotion</b></div>
-</div></aside>
-<a class="defile" href="#apropos">Défiler</a>
+  <div class="hero-bg" aria-hidden="true"><img src="rendu3-hero.webp" width="1280" height="720" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="hero-3d" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="kicker">Hango's Concept · Abidjan</p>
+    <h1><span class="ligne"><span>Dessinateur</span></span><span class="ligne"><span>projeteur</span></span></h1>
+    <p class="sous">Plans 2D d'exécution, rendus 3D, devis DQE en 48 h et solutions numériques BTP</p>
+    <p class="desc">J'accompagne particuliers, promoteurs et PME en Côte d'Ivoire de la conception des plans au chiffrage détaillé, avec des livrables précis et exploitables sur chantier.</p>
+    <div class="boutons">
+      <a class="btn" href="estimation.html">Estimer le coût de ma construction</a>
+      <a class="btn vide" href="#offres">Voir mes offres</a>
+      <a class="btn vide" href="btp-suite.html">Ouvrir la BTP Suite</a>
+    </div>
+  </div>
+  <aside class="planche" aria-label="Fiche synthétique">
+    <div class="cartouche">
+      <div><span>Entreprise</span><b>Hango's Concept</b></div>
+      <div><span>Fonction</span><b>Dessinateur-projeteur</b></div>
+      <div><span>Zone</span><b>Abidjan &amp; Côte d'Ivoire</b></div>
+      <div><span>Logiciels</span><b>ArchiCAD, AutoCAD, Twinmotion</b></div>
+    </div>
+  </aside>
+  <a class="defile" href="#offres">Défiler</a>
 </section>
-<div class="marquee" aria-hidden="true"><div class="piste"><span>ArchiCAD</span><span>AutoCAD</span><span>Twinmotion</span><span>Camtasia</span><span>BIM</span><span>Rendus 3D</span><span>Devis et métrés</span><span>BTP Suite</span><span>IA dans le BTP</span><span>ArchiCAD</span><span>AutoCAD</span><span>Twinmotion</span><span>Camtasia</span><span>BIM</span><span>Rendus 3D</span><span>Devis et métrés</span><span>BTP Suite</span><span>IA dans le BTP</span></div></div>
+
+<div class="marquee" aria-hidden="true"><div class="piste"><span>ArchiCAD</span><span>AutoCAD</span><span>Twinmotion</span><span>Camtasia</span><span>BIM</span><span>Rendus 3D</span><span>Devis DQE 48 h</span><span>BTP Suite</span><span>IA dans le BTP</span><span>ArchiCAD</span><span>AutoCAD</span><span>Twinmotion</span><span>Camtasia</span><span>BIM</span><span>Rendus 3D</span><span>Devis DQE 48 h</span><span>BTP Suite</span><span>IA dans le BTP</span></div></div>
+
 <main>
-<section class="bloc" id="apropos"><div class="wrap">
-<h2 class="titre rv">À propos</h2>
-<div class="apropos rv"><img src="photo.webp" width="360" height="640" alt="Portrait de Hango Kennedy" loading="lazy" decoding="async">
-<p>Dessinateur-projeteur diplômé d'un BTS en génie civil, option bâtiment, je transforme vos projets de construction en plans techniques précis, estimations détaillées et visualisations 3D immersives. Méticuleux et investi dans chaque livrable, j'interviens auprès des particuliers et des professionnels, de la conception à la remise des dossiers. Basé à Abidjan, je dispense aussi des formations en logiciels de bureautique et de bâtiment : AutoCAD, ArchiCAD, Twinmotion et Microsoft Office.</p></div>
-</div></section>
-<section class="bloc alt" id="services"><div class="wrap"><h2 class="titre rv">Mes services</h2><div class="grille rv"><div class="boite"><h3>Génie civil</h3><ul><li>Plans 2D techniques</li><li>Estimations de coûts</li><li>Devis quantitatifs</li><li>Conseils chantier</li><li>Suivi technique</li></ul></div><div class="boite"><h3>Visualisation</h3><ul><li>Rendus 3D photoréalistes</li><li>Animations vidéo</li><li>Modélisation BIM</li><li>Présentations immobilières</li></ul></div><div class="boite"><h3>Solutions numériques</h3><ul><li>Outils Excel automatisés</li><li>Tableaux de suivi chantier</li><li>Sites vitrines BTP</li><li>Gestion documentaire</li></ul></div><div class="boite"><h3>IA dans le BTP</h3><ul><li>Installation et configuration de serveurs MCP pour AutoCAD, ArchiCAD et Revit</li><li>Automatisation de tâches de dessin et de métré</li><li>Formation aux outils IA pour les professionnels du bâtiment</li></ul></div></div></div></section>
-<section class="bloc" id="pourquoi"><div class="wrap"><h2 class="titre rv">Pourquoi me confier votre projet ?</h2><div class="grille rv"><div class="boite"><h3>Terrain et numérique</h3><p>Une solide formation en génie civil, associée aux outils numériques modernes : une combinaison rare sur le marché.</p></div><div class="boite"><h3>Compréhension pratique</h3><p>J'ai travaillé sur le terrain et je connais les contraintes réelles d'un chantier. Mes solutions sont adaptées à la réalité.</p></div><div class="boite"><h3>Adapté au contexte local</h3><p>Matériaux locaux, normes locales, budget réaliste : des outils pensés pour la Côte d'Ivoire et l'Afrique francophone.</p></div><div class="boite"><h3>IA et innovation</h3><p>J'intègre l'IA à mon travail et j'accompagne les professionnels dans la mise en place de serveurs MCP reliant leur IA à leurs logiciels de dessin.</p></div></div></div></section>
-<section class="bloc alt" id="competences"><div class="wrap"><h2 class="titre rv">Compétences</h2>
-<div class="comp rv"><div><h3>Logiciels</h3><div class="logi"><div><b>ArchiCAD</b><span>Modélisation BIM, plans, coupes et façades</span></div><em>Formation proposée</em></div><div class="logi"><div><b>AutoCAD</b><span>Plans 2D d'exécution et détails techniques</span></div><em>Formation proposée</em></div><div class="logi"><div><b>Twinmotion</b><span>Rendus 3D photoréalistes et animations vidéo</span></div><em>Formation proposée</em></div><div class="logi"><div><b>Camtasia</b><span>Montage et présentation de vidéos de projet</span></div></div><div class="logi"><div><b>Microsoft Office</b><span>Devis, métrés, tableaux de suivi et documents</span></div><em>Formation proposée</em></div><div class="logi"><div><b>Photoshop</b><span>Retouche et mise en forme de visuels</span></div></div><div class="logi"><div><b>Outils IA (Claude, ChatGPT, Gemini)</b><span>Automatisation, assistance au dessin, ponts MCP vers les logiciels BTP</span></div><em>Formation proposée</em></div></div>
-<div><h3>Techniques</h3><div class="boite"><ul><li>Lecture et production de plans</li><li>Animation vidéo</li><li>Métrés et quantitatifs</li><li>Études de prix</li><li>Normes de construction</li><li>Prompt engineering et IA générative</li><li>Développement web BTP</li></ul></div></div></div>
-</div></section>
-<section class="bloc" id="formations"><div class="wrap"><h2 class="titre rv">Formations dispensées</h2><div class="grille rv"><div class="boite"><h3>Microsoft Office</h3><ul><li>Word</li><li>Excel</li><li>PowerPoint</li></ul></div><div class="boite"><h3>Logiciels de bâtiment</h3><ul><li>AutoCAD</li><li>ArchiCAD</li><li>Twinmotion</li></ul></div><div class="boite"><h3>Outils IA</h3><ul><li>Claude (Anthropic)</li><li>ChatGPT (OpenAI)</li><li>Gemini (Google)</li><li>Prompt engineering</li></ul></div></div></div></section>
-<section class="bloc alt" id="btp-suite"><div class="wrap"><h2 class="titre rv">BTP Suite</h2>
-<p class="intro rv">Mon ambition : bâtir une véritable industrie numérique du BTP. Une plateforme unique où les métiers du bâtiment trouvent leurs outils, du calcul des matériaux au devis, du dimensionnement au suivi de chantier. Chaque module s'ajoute à la suite, le calculateur de matériaux en est le premier.</p>
-<div class="grille rv"><div class="boite"><span class="etat">Bêta : estimations indicatives</span><h3>Calculateur de matériaux</h3><p>Quantités d'agglos, de béton, de peinture et de carrelage, avec hypothèses modifiables, dosage de référence BAEL 91 r99 et récapitulatif du projet. Gratuit.</p><a class="lienbtp" href="outils.html">Utiliser le calculateur</a></div><div class="boite"><span class="etat">En développement</span><h3>Devis et métrés</h3><p>Génération de devis et de métrés à partir du bordereau de prix de référence, adaptée au marché ivoirien.</p></div><div class="boite"><span class="etat">Bêta : poutres et poteaux</span><h3>Dimensionnement des structures</h3><p>Pré-dimensionnement des poutres et des poteaux en béton armé selon le BAEL 91 révisé 99 (états limites ultimes). Eurocode 2 à venir.</p><a class="lienbtp" href="etudes.html">Ouvrir l'espace professionnel</a></div><div class="boite"><span class="etat">À venir</span><h3>Gestion de projet de chantier</h3><p>Planning, suivi des travaux et documents de chantier réunis au même endroit.</p></div></div><div class="apercu rv"><h3>Exemple de récapitulatif de projet</h3><small>Quantités calculées par la BTP Suite, à titre illustratif</small>
-<div class="ligne-ap"><span>Béton</span><div class="rail"><i data-w="78"></i></div><b>11,1 m³</b></div>
-<div class="ligne-ap"><span>Ciment</span><div class="rail"><i data-w="62"></i></div><b>78 sacs</b></div>
-<div class="ligne-ap"><span>Agglos</span><div class="rail"><i data-w="90"></i></div><b>864</b></div>
-<div class="ligne-ap"><span>Peinture</span><div class="rail"><i data-w="45"></i></div><b>39 L</b></div>
-<div class="ligne-ap"><span>Carrelage</span><div class="rail"><i data-w="55"></i></div><b>25 cartons</b></div></div>
-<p style="margin-top:26px"><a class="btn" href="btp-suite.html">Ouvrir la BTP Suite</a></p></div></section>
-<section class="bloc" id="projets"><div class="wrap"><h2 class="titre rv">Projets</h2>
-<div class="filtres" role="group" aria-label="Filtrer les projets">
-<button data-f="tout" aria-pressed="true">Tout</button><button data-f="video" aria-pressed="false">Animations vidéo</button><button data-f="rendu" aria-pressed="false">Rendus 3D</button><button data-f="plan" aria-pressed="false">Plans 2D</button><button data-f="devis" aria-pressed="false">Devis</button></div>
-<div class="projets rv">
-<article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=_Y7qx12xeio" target="_blank" rel="noopener"><img class="vue" src="video1-sm.webp" width="640" height="400" alt="Villa duplex à Assinie" loading="lazy" decoding="async"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Villa duplex à Assinie</h3><p>Villa duplex épurée aux touches bois africaines, avec des espaces de vie généreux pensés pour le confort et l'identité culturelle du client.</p><a class="lien" href="https://www.youtube.com/watch?v=_Y7qx12xeio" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
-<article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=3iq2oxbuSQg" target="_blank" rel="noopener"><img class="vue" src="video2-sm.webp" width="640" height="400" alt="Résidence duplex à Doropo" loading="lazy" decoding="async"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Résidence duplex à Doropo</h3><p>Résidence duplex avec parking, piscine et préau : une réalisation complète alliant esthétique moderne et fonctionnalité.</p><a class="lien" href="https://www.youtube.com/watch?v=3iq2oxbuSQg" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
-<article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=-VTdKG5i5l0" target="_blank" rel="noopener"><img class="vue" src="video3-sm.webp" width="640" height="400" alt="Espace plein air à Séguéla" loading="lazy" decoding="async"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Espace plein air à Séguéla</h3><p>Reconversion d'un espace existant en lieu de détente multifonctionnel : restauration, boissons et projection vidéo sur mur existant.</p><a class="lien" href="https://www.youtube.com/watch?v=-VTdKG5i5l0" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
-<article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=8Hbu-ckBBEo" target="_blank" rel="noopener"><img class="vue" src="video4-sm.webp" width="640" height="400" alt="Villa basse de type F4" loading="lazy" decoding="async"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Villa basse de type F4</h3><p>Villa F4 spacieuse et élégante, avec de nombreuses chambres lumineuses dans un cadre de vie moderne.</p><a class="lien" href="https://www.youtube.com/watch?v=8Hbu-ckBBEo" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
-<article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu1-sm.webp" width="640" height="400" alt="Mosquée AEEMCI Bouna" loading="lazy" decoding="async" data-zoom="rendu1.webp"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Mosquée AEEMCI Bouna</h3><p>Démonstration gratuite pour une communauté à budget limité qui voulait visualiser son projet d'enceinte avant construction.</p></div></article>
-<article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu2-sm.webp" width="640" height="400" alt="Immeuble R+2" loading="lazy" decoding="async" data-zoom="rendu2.webp"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Immeuble R+2</h3><p>Immeuble locatif qui optimise chaque m² du terrain, avec des pièces bien proportionnées pour la rentabilité du client.</p></div></article>
-<article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu3-sm.webp" width="640" height="400" alt="Villa basse de type F4" loading="lazy" decoding="async" data-zoom="rendu3.webp"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Villa basse de type F4</h3><p>Villa F4 au design moderne, qui allie élégance architecturale et confort de vie.</p></div></article>
-<article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu4-sm.webp" width="640" height="400" alt="Résidence duplex" loading="lazy" decoding="async" data-zoom="rendu4.webp"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Résidence duplex</h3><p>Rendu photoréaliste complémentaire à l'animation vidéo, pour une présentation complète au client.</p></div></article>
-<article class="fiche rv" data-cat="plan"><span class="cadre"><img class="vue" src="plan1-sm.webp" width="640" height="400" alt="Villa basse de type F2" loading="lazy" decoding="async" data-zoom="plan1.webp"></span><div class="corps"><span class="type">Plan 2D</span><h3>Villa basse de type F2</h3><p>Plans d'exécution complets : fondations, élévations, coupes et détails constructifs.</p></div></article>
-<article class="fiche rv" data-cat="plan"><span class="cadre"><img class="vue" src="plan2-sm.webp" width="640" height="400" alt="Villa duplex" loading="lazy" decoding="async" data-zoom="plan2.webp"></span><div class="corps"><span class="type">Plan 2D</span><h3>Villa duplex</h3><p>Plans d'exécution d'une villa duplex : organisation spatiale optimisée et respect des normes locales.</p></div></article>
-<article class="fiche rv" data-cat="devis"><span class="cadre"><img class="vue" src="devis1-sm.webp" width="640" height="400" alt="Villa basse de type F2" loading="lazy" decoding="async" data-zoom="devis1.webp"></span><div class="corps"><span class="type">Devis</span><h3>Villa basse de type F2</h3><p>Estimation détaillée par poste (gros œuvre, second œuvre, finitions) pour planifier le budget avec précision.</p></div></article>
-<article class="fiche rv" data-cat="devis"><span class="cadre"><img class="vue" src="devis2-sm.webp" width="640" height="400" alt="Immeuble R+1" loading="lazy" decoding="async" data-zoom="devis2.webp"></span><div class="corps"><span class="type">Devis</span><h3>Immeuble R+1</h3><p>Quantitatif complet d'un immeuble locatif : métrés précis et chiffrage détaillé pour l'investisseur.</p></div></article>
-<article class="fiche rv" data-cat="devis"><span class="cadre"><img class="vue" src="devis3-sm.webp" width="640" height="400" alt="Clôture parc à bétail" loading="lazy" decoding="async" data-zoom="devis3.webp"></span><div class="corps"><span class="type">Devis</span><h3>Clôture parc à bétail</h3><p>Estimation technique d'une clôture : matériaux, quantités et coûts adaptés au budget et au contexte rural.</p></div></article>
-</div></div></section>
-<section class="bloc alt" id="contact"><div class="wrap"><h2 class="titre rv">Contact</h2>
-<div class="contact rv">
-<div class="infos">
-<p>Abidjan, Côte d'Ivoire</p>
-<p><a href="mailto:ohangokennedy@gmail.com">ohangokennedy@gmail.com</a></p>
-<p><a href="tel:+2250564606742">05 64 60 67 42</a> / <a href="https://wa.me/2250564606742" target="_blank" rel="noopener">WhatsApp</a></p>
-<p><a href="tel:+2250712682310">07 12 68 23 10</a> / <a href="https://wa.me/2250712682310" target="_blank" rel="noopener">WhatsApp</a></p>
-</div>
-<form action="https://formspree.io/f/xqejqqrr" method="POST">
-<label for="nom">Nom complet</label><input id="nom" name="nom" type="text" required>
-<label for="email">E-mail</label><input id="email" name="email" type="email" required>
-<label for="sujet">Sujet</label><input id="sujet" name="sujet" type="text" required>
-<label for="message">Message</label><textarea id="message" name="message" rows="5" required></textarea>
-<button class="btn" type="submit">Envoyer le message</button>
-</form></div></div></section>
+  <!-- OFFRES -->
+  <section class="bloc" id="offres">
+    <div class="wrap">
+      <h2 class="titre rv">Mes offres</h2>
+      <p class="intro rv">Des prestations claires, adaptées aux réalités du bâtiment en Côte d'Ivoire. Chaque projet étant unique, le tarif est établi sur demande après analyse de votre besoin.</p>
+
+      <div class="grille rv">
+        <article class="boite">
+          <h3>Plans 2D d'exécution</h3>
+          <p>Dossiers techniques complets prêts pour le chantier ou le permis de construire.</p>
+          <ul>
+            <li>Plans de distribution cotés</li>
+            <li>Coupes, façades et toiture</li>
+            <li>Plans de fondations et coffrage</li>
+            <li>Livrables PDF et DWG</li>
+          </ul>
+          <div class="offre-pied">
+            <span class="offre-prix">Tarif sur demande</span>
+            <a class="btn wa-btn petit plein-l" href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20souhaite%20un%20tarif%20pour%20des%20Plans%202D%20d%27ex%C3%A9cution." target="_blank" rel="noopener" data-offre="Plans 2D execution">Demander sur WhatsApp</a>
+          </div>
+        </article>
+
+        <article class="boite">
+          <h3>Rendus 3D et animation vidéo</h3>
+          <p>Visualisez votre bâtiment avant le premier coup de pioche et convainquez vos partenaires.</p>
+          <ul>
+            <li>Images extérieures et intérieures réalistes</li>
+            <li>Vidéo de visite virtuelle fluide</li>
+            <li>Mise en valeur des matériaux et lumières</li>
+            <li>Idéal pour présentations immobilières</li>
+          </ul>
+          <div class="offre-pied">
+            <span class="offre-prix">Tarif sur demande</span>
+            <a class="btn wa-btn petit plein-l" href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20souhaite%20un%20tarif%20pour%20des%20Rendus%203D%20et%20une%20animation%20vid%C3%A9o." target="_blank" rel="noopener" data-offre="Rendus 3D et video">Demander sur WhatsApp</a>
+          </div>
+        </article>
+
+        <article class="boite vedette">
+          <span class="tarif-badge">Livré en 48 h</span>
+          <h3>Devis DQE + déboursé sec</h3>
+          <p>Maîtrisez votre budget grâce à un chiffrage poste par poste basé sur le bordereau de prix de référence.</p>
+          <ul>
+            <li>Devis quantitatif et estimatif détaillé</li>
+            <li>Déboursé sec matériaux et main-d'œuvre</li>
+            <li>Gros œuvre, second œuvre et finitions</li>
+            <li>Remise sous 48 h en PDF et Excel</li>
+          </ul>
+          <div class="offre-pied">
+            <span class="offre-prix">Tarif sur demande</span>
+            <a class="btn petit plein-l" href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20souhaite%20recevoir%20un%20Devis%20DQE%20%2B%20d%C3%A9bours%C3%A9%20sec%20en%2048%20h." target="_blank" rel="noopener" data-offre="Devis DQE 48h">Commander mon devis 48 h</a>
+          </div>
+        </article>
+
+        <article class="boite">
+          <h3>Pack projet complet</h3>
+          <p>Un seul interlocuteur de la conception à l'estimation financière de votre bâtiment.</p>
+          <ul>
+            <li>Plans 2D d'exécution complets</li>
+            <li>Rendus 3D photoréalistes</li>
+            <li>Devis DQE et déboursé sec</li>
+            <li>Cohérence technique garantie sur tout le dossier</li>
+          </ul>
+          <div class="offre-pied">
+            <span class="offre-prix">Tarif sur demande</span>
+            <a class="btn wa-btn petit plein-l" href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20suis%20int%C3%A9ress%C3%A9%20par%20le%20Pack%20projet%20complet%20(plans%20%2B%203D%20%2B%20devis)." target="_blank" rel="noopener" data-offre="Pack projet complet">Demander sur WhatsApp</a>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sous-titre-sec rv">Accompagnement complémentaire</h3>
+      <div class="grille-2 rv">
+        <article class="boite">
+          <h3>Formations BTP, bureautique et IA</h3>
+          <p>Montez en compétence sur les logiciels clés du secteur, en individuel ou en entreprise.</p>
+          <ul>
+            <li>AutoCAD, ArchiCAD et Twinmotion</li>
+            <li>Microsoft Office (Word, Excel, PowerPoint)</li>
+            <li>Outils IA appliqués au BTP (Claude, ChatGPT, Gemini)</li>
+          </ul>
+          <div class="offre-pied">
+            <span class="offre-prix">Tarif sur demande</span>
+            <a class="btn vide petit" href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20souhaite%20des%20informations%20sur%20vos%20Formations%20(AutoCAD%2C%20ArchiCAD%2C%20Twinmotion%2C%20Office%2C%20IA)." target="_blank" rel="noopener" data-offre="Formations">Renseignements formation</a>
+          </div>
+        </article>
+
+        <article class="boite">
+          <h3>IA dans le BTP (serveurs MCP)</h3>
+          <p>Connectez vos assistants IA directement à vos logiciels de dessin et automatisez vos tâches répétitives.</p>
+          <ul>
+            <li>Installation de serveurs MCP pour AutoCAD, ArchiCAD et Revit</li>
+            <li>Automatisation de tâches de dessin et de métré</li>
+            <li>Accompagnement pratique des cabinets et entreprises</li>
+          </ul>
+          <div class="offre-pied">
+            <span class="offre-prix">Tarif sur demande</span>
+            <a class="btn vide petit" href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20l%27installation%20de%20serveurs%20MCP%20(AutoCAD%2C%20ArchiCAD%2C%20Revit)." target="_blank" rel="noopener" data-offre="IA dans le BTP MCP">Discuter de votre besoin</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="bandeau-est rv">
+        <div>
+          <h3>Besoin d'un ordre de grandeur rapide avant de lancer votre devis ?</h3>
+          <p>Testez gratuitement notre simulateur en ligne pour obtenir une fourchette budgétaire indicative en F CFA HT selon la surface, le nombre de niveaux et le standing.</p>
+        </div>
+        <a class="btn" href="estimation.html">Estimer mon coût de construction</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMENT ÇA MARCHE -->
+  <section class="bloc alt" id="methode">
+    <div class="wrap">
+      <h2 class="titre rv">Comment ça marche ?</h2>
+      <p class="intro rv">Un processus simple et rapide, 100 % faisable à distance partout en Côte d'Ivoire.</p>
+      <div class="etapes rv">
+        <article class="etape">
+          <div class="etape-num" aria-hidden="true">1</div>
+          <h3>Envoyez votre plan</h3>
+          <p>Partagez votre photo, PDF ou croquis directement sur WhatsApp ou via le formulaire de contact, en précisant la localisation et le niveau de finition souhaité.</p>
+        </article>
+        <article class="etape">
+          <div class="etape-num" aria-hidden="true">2</div>
+          <h3>Chiffrage de référence</h3>
+          <p>J'analyse votre dossier, je réalise les métrés et je chiffre chaque poste selon le bordereau de prix de référence adapté au marché ivoirien.</p>
+        </article>
+        <article class="etape">
+          <div class="etape-num" aria-hidden="true">3</div>
+          <h3>Livraison sous 48 h</h3>
+          <p>Vous recevez votre Devis Quantitatif et Estimatif (DQE) ainsi que votre déboursé sec sous 48 h, prêts à être utilisés pour vos achats et vos négociations.</p>
+        </article>
+      </div>
+      <div class="paiement-barre rv">
+        <span><strong>Paiement simple et rapide :</strong> règlement accepté par <strong>Wave</strong> ou <strong>Orange Money</strong>.</span>
+        <a class="btn petit" href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20vous%20envoie%20mon%20plan%20pour%20un%20chiffrage%20en%2048%20h." target="_blank" rel="noopener" data-offre="Envoyer plan etape">Envoyer mon plan sur WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section class="bloc" id="apropos">
+    <div class="wrap">
+      <h2 class="titre rv">À propos</h2>
+      <div class="apropos rv">
+        <img src="photo.webp" width="360" height="640" alt="Portrait de Hango Kennedy, dessinateur-projeteur à Abidjan" loading="lazy" decoding="async">
+        <div>
+          <p>Dessinateur-projeteur diplômé d'un BTS en génie civil, option bâtiment, je transforme vos projets de construction en plans techniques précis, estimations détaillées et visualisations 3D immersives. Méticuleux et investi dans chaque livrable, j'interviens auprès des particuliers et des professionnels, de la conception à la remise des dossiers. Basé à Abidjan, je dispense aussi des formations en logiciels de bureautique, de bâtiment et d'intelligence artificielle : AutoCAD, ArchiCAD, Twinmotion, Microsoft Office et outils IA.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POURQUOI ME CONFIER VOTRE PROJET -->
+  <section class="bloc alt" id="pourquoi">
+    <div class="wrap">
+      <h2 class="titre rv">Pourquoi me confier votre projet ?</h2>
+      <div class="grille rv">
+        <div class="boite"><h3>Terrain et numérique</h3><p>Une solide formation en génie civil, associée aux outils numériques modernes : une combinaison rare sur le marché.</p></div>
+        <div class="boite"><h3>Compréhension pratique</h3><p>J'ai travaillé sur le terrain et je connais les contraintes réelles d'un chantier. Mes dossiers sont pensés pour être exécutés sans ambiguïté.</p></div>
+        <div class="boite"><h3>Adapté au contexte local</h3><p>Matériaux locaux, normes locales, budget réaliste : des plans et des devis conçus pour la Côte d'Ivoire et l'Afrique francophone.</p></div>
+        <div class="boite"><h3>IA et innovation</h3><p>J'intègre l'IA à ma pratique et j'accompagne les professionnels dans la mise en place de serveurs MCP reliant leur IA à leurs logiciels de dessin.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section class="bloc" id="competences">
+    <div class="wrap">
+      <h2 class="titre rv">Compétences</h2>
+      <div class="comp rv">
+        <div>
+          <h3>Logiciels</h3>
+          <div class="logi"><div><b>ArchiCAD</b><span>Modélisation BIM, plans, coupes et façades</span></div><em>Formation proposée</em></div>
+          <div class="logi"><div><b>AutoCAD</b><span>Plans 2D d'exécution et détails techniques</span></div><em>Formation proposée</em></div>
+          <div class="logi"><div><b>Twinmotion</b><span>Rendus 3D photoréalistes et animations vidéo</span></div><em>Formation proposée</em></div>
+          <div class="logi"><div><b>Camtasia</b><span>Montage et présentation de vidéos de projet</span></div></div>
+          <div class="logi"><div><b>Microsoft Office</b><span>Devis, métrés, tableaux de suivi et documents</span></div><em>Formation proposée</em></div>
+          <div class="logi"><div><b>Photoshop</b><span>Retouche et mise en forme de visuels</span></div></div>
+          <div class="logi"><div><b>Outils IA (Claude, ChatGPT, Gemini)</b><span>Automatisation, assistance au dessin, ponts MCP vers les logiciels BTP</span></div><em>Formation proposée</em></div>
+        </div>
+        <div>
+          <h3>Savoir-faire technique</h3>
+          <div class="boite">
+            <ul>
+              <li>Lecture et production de plans d'exécution</li>
+              <li>Modélisation 3D et animation vidéo</li>
+              <li>Métrés, quantitatifs et déboursé sec</li>
+              <li>Études de prix selon bordereau de référence</li>
+              <li>Normes de construction (BAEL 91 révisé 99)</li>
+              <li>Prompt engineering et IA générative BTP</li>
+              <li>Développement d'outils web BTP</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BTP SUITE -->
+  <section class="bloc alt" id="btp-suite">
+    <div class="wrap">
+      <h2 class="titre rv">BTP Suite</h2>
+      <p class="intro rv">Mon ambition : bâtir une plateforme numérique utile à tous les métiers du bâtiment, de l'estimation budgétaire au calcul des matériaux et au pré-dimensionnement des structures.</p>
+      <div class="grille rv">
+        <div class="boite">
+          <span class="etat">Gratuit · En ligne</span>
+          <h3>Estimateur de coût</h3>
+          <p>Obtenez en quelques secondes une fourchette indicative en F CFA HT selon le type de bâtiment, la surface, le nombre de niveaux et la gamme de finition.</p>
+          <a class="lienbtp" href="estimation.html">Estimer mon projet</a>
+        </div>
+        <div class="boite">
+          <span class="etat">Bêta · Accès libre</span>
+          <h3>Calculateur de matériaux</h3>
+          <p>Quantités d'agglos, de béton, de peinture et de carrelage, avec hypothèses modifiables, dosage de référence BAEL 91 r99 et récapitulatif imprimable.</p>
+          <a class="lienbtp" href="outils.html">Utiliser le calculateur</a>
+        </div>
+        <div class="boite">
+          <span class="etat">Accès sur compte</span>
+          <h3>Logiciel de devis professionnel</h3>
+          <p>Édition de devis quantitatifs, déboursés secs et bordereaux de prix adaptés au marché ivoirien.</p>
+          <a class="lienbtp" href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20souhaite%20demander%20un%20acc%C3%A8s%20au%20logiciel%20de%20devis%20professionnel%20BTP%20Suite." target="_blank" rel="noopener" data-ga="demander_acces" data-module="devis_pro" data-offre="Acces logiciel devis pro">Demander un accès</a>
+        </div>
+        <div class="boite">
+          <span class="etat">Bêta · Espace pro</span>
+          <h3>Dimensionnement des structures</h3>
+          <p>Pré-dimensionnement des poutres et des poteaux en béton armé selon le BAEL 91 révisé 99 (ELU, ELS, tranchant, ancrages). Eurocode 2 à venir.</p>
+          <a class="lienbtp" href="etudes.html">Ouvrir l'espace professionnel</a>
+        </div>
+      </div>
+
+      <div class="apercu rv">
+        <h3>Exemple de récapitulatif de projet</h3>
+        <small>Quantités calculées par la BTP Suite, à titre indicatif</small>
+        <div class="ligne-ap"><span>Béton</span><div class="rail"><i data-w="78"></i></div><b>11,1 m³</b></div>
+        <div class="ligne-ap"><span>Ciment</span><div class="rail"><i data-w="62"></i></div><b>78 sacs</b></div>
+        <div class="ligne-ap"><span>Agglos</span><div class="rail"><i data-w="90"></i></div><b>864</b></div>
+        <div class="ligne-ap"><span>Peinture</span><div class="rail"><i data-w="45"></i></div><b>39 L</b></div>
+        <div class="ligne-ap"><span>Carrelage</span><div class="rail"><i data-w="55"></i></div><b>25 cartons</b></div>
+      </div>
+      <p style="margin-top:26px"><a class="btn" href="btp-suite.html">Ouvrir la BTP Suite</a></p>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section class="bloc" id="projets">
+    <div class="wrap">
+      <h2 class="titre rv">Projets réalisés</h2>
+      <div class="filtres" role="group" aria-label="Filtrer les projets">
+        <button type="button" data-f="tout" aria-pressed="true">Tout</button>
+        <button type="button" data-f="video" aria-pressed="false">Animations vidéo</button>
+        <button type="button" data-f="rendu" aria-pressed="false">Rendus 3D</button>
+        <button type="button" data-f="plan" aria-pressed="false">Plans 2D</button>
+        <button type="button" data-f="devis" aria-pressed="false">Devis</button>
+      </div>
+      <div class="projets rv">
+        <article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=_Y7qx12xeio" target="_blank" rel="noopener"><img class="vue" src="video1-sm.webp" width="640" height="400" alt="Villa duplex à Assinie" loading="lazy" decoding="async"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Villa duplex à Assinie</h3><p>Villa duplex épurée aux touches bois africaines, avec des espaces de vie généreux pensés pour le confort et l'identité culturelle du client.</p><a class="lien" href="https://www.youtube.com/watch?v=_Y7qx12xeio" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
+        <article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=3iq2oxbuSQg" target="_blank" rel="noopener"><img class="vue" src="video2-sm.webp" width="640" height="400" alt="Résidence duplex à Doropo" loading="lazy" decoding="async"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Résidence duplex à Doropo</h3><p>Résidence duplex avec parking, piscine et préau : une réalisation complète alliant esthétique moderne et fonctionnalité.</p><a class="lien" href="https://www.youtube.com/watch?v=3iq2oxbuSQg" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
+        <article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=-VTdKG5i5l0" target="_blank" rel="noopener"><img class="vue" src="video3-sm.webp" width="640" height="400" alt="Espace plein air à Séguéla" loading="lazy" decoding="async"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Espace plein air à Séguéla</h3><p>Reconversion d'un espace existant en lieu de détente multifonctionnel : restauration, boissons et projection vidéo sur mur existant.</p><a class="lien" href="https://www.youtube.com/watch?v=-VTdKG5i5l0" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
+        <article class="fiche rv" data-cat="video"><a class="cadre" href="https://www.youtube.com/watch?v=8Hbu-ckBBEo" target="_blank" rel="noopener"><img class="vue" src="video4-sm.webp" width="640" height="400" alt="Villa basse de type F4" loading="lazy" decoding="async"></a><div class="corps"><span class="type">Animation vidéo</span><h3>Villa basse de type F4</h3><p>Villa F4 spacieuse et élégante, avec de nombreuses chambres lumineuses dans un cadre de vie moderne.</p><a class="lien" href="https://www.youtube.com/watch?v=8Hbu-ckBBEo" target="_blank" rel="noopener">Voir la vidéo</a></div></article>
+        <article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu1-sm.webp" width="640" height="400" alt="Mosquée AEEMCI Bouna" loading="lazy" decoding="async" data-zoom="rendu1.webp"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Mosquée AEEMCI Bouna</h3><p>Démonstration gratuite pour une communauté à budget limité qui voulait visualiser son projet d'enceinte avant construction.</p></div></article>
+        <article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu2-sm.webp" width="640" height="400" alt="Immeuble R+2" loading="lazy" decoding="async" data-zoom="rendu2.webp"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Immeuble R+2</h3><p>Immeuble locatif qui optimise chaque m² du terrain, avec des pièces bien proportionnées pour la rentabilité du client.</p></div></article>
+        <article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu3-sm.webp" width="640" height="400" alt="Villa basse de type F4" loading="lazy" decoding="async" data-zoom="rendu3.webp"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Villa basse de type F4</h3><p>Villa F4 au design moderne, qui allie élégance architecturale et confort de vie.</p></div></article>
+        <article class="fiche rv" data-cat="rendu"><span class="cadre"><img class="vue" src="rendu4-sm.webp" width="640" height="400" alt="Résidence duplex" loading="lazy" decoding="async" data-zoom="rendu4.webp"></span><div class="corps"><span class="type">Rendu 3D</span><h3>Résidence duplex</h3><p>Rendu photoréaliste complémentaire à l'animation vidéo, pour une présentation complète au client.</p></div></article>
+        <article class="fiche rv" data-cat="plan"><span class="cadre"><img class="vue" src="plan1-sm.webp" width="640" height="400" alt="Villa basse de type F2" loading="lazy" decoding="async" data-zoom="plan1.webp"></span><div class="corps"><span class="type">Plan 2D</span><h3>Villa basse de type F2</h3><p>Plans d'exécution complets : fondations, élévations, coupes et détails constructifs.</p></div></article>
+        <article class="fiche rv" data-cat="plan"><span class="cadre"><img class="vue" src="plan2-sm.webp" width="640" height="400" alt="Villa duplex" loading="lazy" decoding="async" data-zoom="plan2.webp"></span><div class="corps"><span class="type">Plan 2D</span><h3>Villa duplex</h3><p>Plans d'exécution d'une villa duplex : organisation spatiale optimisée et respect des normes locales.</p></div></article>
+        <article class="fiche rv" data-cat="devis"><span class="cadre"><img class="vue" src="devis1-sm.webp" width="640" height="400" alt="Villa basse de type F2" loading="lazy" decoding="async" data-zoom="devis1.webp"></span><div class="corps"><span class="type">Devis</span><h3>Villa basse de type F2</h3><p>Estimation détaillée par poste (gros œuvre, second œuvre, finitions) pour planifier le budget avec précision.</p></div></article>
+        <article class="fiche rv" data-cat="devis"><span class="cadre"><img class="vue" src="devis2-sm.webp" width="640" height="400" alt="Immeuble R+1" loading="lazy" decoding="async" data-zoom="devis2.webp"></span><div class="corps"><span class="type">Devis</span><h3>Immeuble R+1</h3><p>Quantitatif complet d'un immeuble locatif : métrés précis et chiffrage détaillé pour l'investisseur.</p></div></article>
+        <article class="fiche rv" data-cat="devis"><span class="cadre"><img class="vue" src="devis3-sm.webp" width="640" height="400" alt="Clôture parc à bétail" loading="lazy" decoding="async" data-zoom="devis3.webp"></span><div class="corps"><span class="type">Devis</span><h3>Clôture parc à bétail</h3><p>Estimation technique d'une clôture : matériaux, quantités et coûts adaptés au budget et au contexte rural.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!--
+  SECTION « ILS M'ONT FAIT CONFIANCE » — À activer lorsque des témoignages vérifiés seront disponibles
+  <section class="bloc alt" id="temoignages">
+    <div class="wrap">
+      <h2 class="titre rv">Ils m'ont fait confiance</h2>
+      <div class="grille rv">
+        <article class="boite">
+          <p>« Témoignage client vérifié à insérer ici. »</p>
+          <strong>Nom du client · Ville</strong>
+        </article>
+      </div>
+    </div>
+  </section>
+  -->
+
+  <!-- FAQ -->
+  <section class="bloc alt" id="faq">
+    <div class="wrap">
+      <h2 class="titre rv">Questions fréquentes</h2>
+      <div class="faq-liste rv">
+        <details class="faq-item">
+          <summary>Quels sont vos délais de livraison ?</summary>
+          <div class="faq-rep">Les devis DQE avec déboursé sec sont livrés sous 48 h ouvrées après réception de vos plans complets et validation de la commande. Pour les plans 2D d'exécution, les rendus 3D et les animations vidéo, le délai est précisé dès notre premier échange selon l'envergure du bâtiment.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Quels modes de paiement acceptez-vous ?</summary>
+          <div class="faq-rep">Vous pouvez régler facilement par <strong>Wave</strong> ou <strong>Orange Money</strong> (ou en espèces sur rendez-vous à Abidjan). Les modalités d'acompte et de solde sont confirmées par écrit avant le démarrage.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Travaillez-vous à distance partout en Côte d'Ivoire ?</summary>
+          <div class="faq-rep">Oui. Bien que basé à Abidjan, j'accompagne des clients dans toute la Côte d'Ivoire (Assinie, Doropo, Séguéla, Bouna, Yamoussoukro, San-Pédro, etc.) ainsi que la diaspora. Tous les échanges et livrables peuvent se faire à distance via WhatsApp et e-mail.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Mes plans et documents restent-ils confidentiels ?</summary>
+          <div class="faq-rep">Oui. Vos plans, croquis, surfaces et budgets sont traités de manière strictement confidentielle et ne sont jamais partagés sans votre accord explicite.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Quelles normes utilisez-vous pour les études techniques ?</summary>
+          <div class="faq-rep">Les calculs de pré-dimensionnement de la BTP Suite s'appuient sur le <strong>BAEL 91 révisé 99</strong> (règles techniques de conception et de calcul des ouvrages en béton armé). L'intégration de l'<strong>Eurocode 2</strong> est prévue dans les prochaines évolutions.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Quelle est la différence entre l'estimation gratuite et un devis détaillé ?</summary>
+          <div class="faq-rep">L'<a href="estimation.html">estimation gratuite en ligne</a> fournit une fourchette indicative rapide basée sur un ratio au m² (hors terrain et hors VRD). Le <strong>devis détaillé (DQE + déboursé sec)</strong> est réalisé sur mesure à partir de vos plans exacts : il détaille chaque poste, les quantités précises de matériaux et la main-d'œuvre pour piloter réellement vos dépenses.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="bloc" id="contact">
+    <div class="wrap">
+      <h2 class="titre rv">Contact</h2>
+      <div class="contact rv">
+        <div class="infos">
+          <p><strong>Hango's Concept</strong> — Hango Kennedy, dessinateur-projeteur</p>
+          <p>Abidjan, Côte d'Ivoire (interventions sur tout le territoire)</p>
+          <p><a href="mailto:ohangokennedy@gmail.com">ohangokennedy@gmail.com</a></p>
+          <p><a href="tel:+2250564606742">05 64 60 67 42</a> / <a href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20vous%20contacte%20depuis%20votre%20portfolio." target="_blank" rel="noopener" data-offre="contact_tel_1">WhatsApp</a></p>
+          <p><a href="tel:+2250712682310">07 12 68 23 10</a> / <a href="https://wa.me/2250712682310?text=Bonjour%20Hango%2C%20je%20vous%20contacte%20depuis%20votre%20portfolio." target="_blank" rel="noopener" data-offre="contact_tel_2">WhatsApp</a></p>
+          <p style="margin-top:20px;color:var(--muted)">Paiement accepté : Wave · Orange Money</p>
+        </div>
+        <form action="https://formspree.io/f/xqejqqrr" method="POST">
+          <label for="nom">Nom complet</label>
+          <input id="nom" name="nom" type="text" required autocomplete="name">
+          <label for="email">E-mail</label>
+          <input id="email" name="email" type="email" required autocomplete="email">
+          <label for="sujet">Sujet</label>
+          <input id="sujet" name="sujet" type="text" required placeholder="Ex. Devis DQE 48 h, plans 2D, rendus 3D, formation...">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required placeholder="Décrivez votre projet (type de bâtiment, surface, ville, délais)..."></textarea>
+          <button class="btn" type="submit">Envoyer le message</button>
+        </form>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><div class="wrap"><img src="logo-sm.png" width="67" height="38" alt="Logo Hango's Concept"><span>Hango's Concept, Hango Kennedy</span><span>© 2026, Abidjan</span></div></footer>
-<div id="zoom" role="dialog" aria-label="Image agrandie"><img alt=""><button type="button" aria-label="Fermer">×</button></div>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-sm.png" width="67" height="38" alt="Logo Hango's Concept">
+    <span>Hango's Concept — Hango Kennedy, dessinateur-projeteur</span>
+    <div class="foot-liens">
+      <a href="#offres">Offres</a>
+      <a href="estimation.html">Estimation</a>
+      <a href="btp-suite.html">BTP Suite</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <span>© 2026, Abidjan</span>
+  </div>
+</footer>
+
+<div id="zoom" role="dialog" aria-modal="true" aria-label="Image agrandie"><img alt=""><button type="button" aria-label="Fermer">×</button></div>
 <script src="portfolio.min.js" defer></script>
 </body>
 </html>

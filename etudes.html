@@ -1,383 +1,216 @@
 <!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Études techniques BAEL 91 r99 | BTP Suite, Hango's Concept</title>
-    <link rel="stylesheet" href="style.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
-    <!-- Google Analytics -->
-    <meta name="description" content="Calculateur gratuit de quantités de matériaux (agglos, béton, peinture, carrelage) de la BTP Suite. Estimations indicatives."/>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R582NB30T5"></script>
-    <script>
-     window.dataLayer = window.dataLayer || [];
-     function gtag(){dataLayer.push(arguments);}
-     gtag('js', new Date());
-     gtag('config', 'G-R582NB30T5');
-    </script>
-    <style>
-      .outil-section {
-        background-color: var(--blanc);
-        border-radius: var(--radius);
-        box-shadow: var(--ombre);
-        padding: 35px;
-        margin-bottom: 30px;
-      }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Études techniques BAEL 91 révisé 99 | BTP Suite, Hango's Concept</title>
+<meta name="description" content="Espace professionnel BTP Suite de pré-dimensionnement béton armé selon le BAEL 91 révisé 99 : poutres en flexion simple (ELU, ELS, tranchant, ancrages, flèche) et poteaux en compression centrée.">
+<meta name="theme-color" content="#06101c">
+<link rel="canonical" href="https://ohangokennedy-code.github.io/mon-portfolio/etudes.html">
+<meta property="og:site_name" content="Hango's Concept">
+<meta property="og:locale" content="fr_CI">
+<meta property="og:title" content="Études techniques BAEL 91 révisé 99 | BTP Suite, Hango's Concept">
+<meta property="og:description" content="Pré-dimensionnement béton armé selon le BAEL 91 révisé 99 : poutres et poteaux pour les professionnels du génie civil.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ohangokennedy-code.github.io/mon-portfolio/etudes.html">
+<meta property="og:image" content="https://ohangokennedy-code.github.io/mon-portfolio/og-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Études techniques BAEL 91 révisé 99 | Hango's Concept">
+<meta name="twitter:description" content="Pré-dimensionnement béton armé (poutres et poteaux) selon le BAEL 91 révisé 99.">
+<meta name="twitter:image" content="https://ohangokennedy-code.github.io/mon-portfolio/og-cover.jpg">
+<link rel="icon" href="logo-sm.png">
+<link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="portfolio.min.css">
+<script>document.documentElement.classList.add("js")</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-R582NB30T5"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-R582NB30T5');</script>
+</head>
+<body>
+<button id="haut" type="button" aria-label="Retour en haut">↑</button>
+<a class="wa" href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20j%27ai%20une%20question%20sur%20l%27espace%20%C3%A9tudes%20techniques%20BAEL." target="_blank" rel="noopener" data-offre="bouton_flottant_etudes" aria-label="Écrire sur WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A11.9 11.9 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5ZM12 22a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2c2.7 0 5.2 1 7.1 2.9A9.9 9.9 0 0 1 22 12c0 5.5-4.5 10-10 10Zm5.5-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4Z"/></svg>
+  <span>WhatsApp</span>
+</a>
 
-      .outil-section h2 {
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--bleu-fonce);
-        margin-bottom: 25px;
-        padding-bottom: 12px;
-        border-bottom: 3px solid var(--bleu-clair);
-        display: inline-block;
-      }
+<header class="fond fixe">
+  <div class="wrap bar">
+    <a class="marque" href="index.html#accueil"><img src="logo-sm.png" width="67" height="38" alt="Logo Hango's Concept">Hango's Concept</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Navigation principale">
+      <a href="index.html#offres">Offres</a>
+      <a href="index.html#methode">Comment ça marche</a>
+      <a href="index.html#projets">Projets</a>
+      <a class="actif" href="btp-suite.html">BTP Suite</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-cta" href="estimation.html">Estimer mon projet</a>
+    </nav>
+  </div>
+</header>
+<div id="progres" aria-hidden="true"></div>
 
-      .outil-intro {
-        font-size: 14px;
-        color: var(--texte-leger);
-        margin-bottom: 20px;
-        font-style: italic;
-      }
+<section class="hero">
+  <div class="wrap">
+    <p class="kicker">BTP Suite · Espace professionnel (bêta)</p>
+    <h1>Études techniques selon le BAEL 91 révisé 99</h1>
+    <p class="desc">Pré-dimensionnement du béton armé (poutres et poteaux), avec hypothèses et limites affichées. Destiné aux techniciens, projeteurs et ingénieurs. Eurocode 2 à venir.</p>
+    <div class="boutons">
+      <a href="btp-suite.html" class="btn vide">Retour à la BTP Suite</a>
+      <a href="outils.html" class="btn vide">Travaux et matériaux (grand public)</a>
+    </div>
+  </div>
+</section>
 
-      .piece-bloc {
-        background-color: var(--gris-clair);
-        border-radius: 8px;
-        padding: 20px;
-        margin-bottom: 15px;
-        border-left: 4px solid var(--bleu-clair);
-      }
-
-      .piece-bloc h4 {
-        font-size: 14px;
-        font-weight: 600;
-        color: var(--bleu-fonce);
-        margin-bottom: 15px;
-      }
-
-      .input-row {
-        display: flex;
-        gap: 15px;
-        flex-wrap: wrap;
-        margin-bottom: 10px;
-      }
-
-      .input-groupe {
-        display: flex;
-        flex-direction: column;
-        flex: 1;
-        min-width: 120px;
-      }
-
-      .input-groupe label {
-        font-size: 12px;
-        font-weight: 600;
-        color: var(--bleu-fonce);
-        margin-bottom: 5px;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
-
-      .input-groupe input,
-      .input-groupe select {
-        padding: 10px 12px;
-        border: 2px solid var(--gris);
-        border-radius: 8px;
-        font-size: 14px;
-        font-family: 'Inter', Arial, sans-serif;
-        color: var(--texte);
-        background-color: var(--blanc);
-        transition: border-color 0.2s;
-        outline: none;
-      }
-
-      .input-groupe input:focus,
-      .input-groupe select:focus {
-        border-color: var(--bleu-clair);
-      }
-
-      .btn-ajouter {
-        background-color: transparent;
-        color: var(--bleu-clair);
-        border: 2px dashed var(--bleu-clair);
-        border-radius: 8px;
-        padding: 10px 20px;
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-        width: 100%;
-        margin-bottom: 15px;
-        font-family: 'Inter', Arial, sans-serif;
-        transition: all 0.2s;
-      }
-
-      .btn-ajouter:hover {
-        background-color: var(--accent);
-      }
-
-      .btn-supprimer {
-        background-color: transparent;
-        color: #e74c3c;
-        border: none;
-        font-size: 12px;
-        cursor: pointer;
-        font-family: 'Inter', Arial, sans-serif;
-        margin-top: 8px;
-        padding: 0;
-      }
-
-      .btn-calculer {
-        width: 100%;
-        padding: 15px;
-        background-color: var(--bleu-clair);
-        color: var(--blanc);
-        border: none;
-        border-radius: 8px;
-        font-size: 16px;
-        font-weight: 700;
-        cursor: pointer;
-        font-family: 'Inter', Arial, sans-serif;
-        transition: all 0.2s;
-        margin-top: 10px;
-      }
-
-      .btn-calculer:hover {
-        background-color: var(--bleu-moyen);
-        transform: translateY(-2px);
-      }
-
-      .resultats {
-        display: none;
-        background: linear-gradient(135deg, var(--bleu-fonce), var(--bleu-moyen));
-        color: var(--blanc);
-        border-radius: var(--radius);
-        padding: 30px;
-        margin-top: 25px;
-      }
-
-      .resultats h3 {
-        color: var(--blanc);
-        font-size: 18px;
-        margin-bottom: 20px;
-        text-transform: none;
-        letter-spacing: 0;
-      }
-
-      .resultat-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 15px;
-        margin-bottom: 25px;
-      }
-
-      .resultat-carte {
-        background-color: rgba(255,255,255,0.1);
-        border-radius: 10px;
-        padding: 18px;
-        text-align: center;
-      }
-
-      .resultat-carte .valeur {
-        font-size: 28px;
-        font-weight: 700;
-        color: var(--blanc);
-        display: block;
-      }
-
-      .resultat-carte .unite {
-        font-size: 13px;
-        opacity: 0.8;
-        display: block;
-        margin-top: 4px;
-      }
-
-      .avertissement {
-        background-color: rgba(255,255,255,0.1);
-        border-radius: 8px;
-        padding: 15px 20px;
-        font-size: 13px;
-        opacity: 0.9;
-        margin-bottom: 20px;
-        line-height: 1.6;
-      }
-
-      .btn-devis {
-        display: block;
-        text-align: center;
-        background-color: var(--blanc);
-        color: var(--bleu-fonce);
-        padding: 14px 30px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: 700;
-        font-size: 15px;
-        transition: all 0.2s;
-      }
-
-      .btn-devis:hover {
-        transform: translateY(-2px);
-        opacity: 0.9;
-      }
-
-      .separateur {
-        border: none;
-        border-top: 2px solid var(--gris);
-        margin: 20px 0;
-      }
-
-      .poteau-bloc {
-        background-color: var(--gris-clair);
-        border-radius: 8px;
-        padding: 20px;
-        margin-bottom: 15px;
-        border-left: 4px solid #e67e22;
-      }
-
-      .hyp-bloc { margin: 4px 0 16px; padding: 10px 14px; border: 1px dashed #9db0c4; border-radius: 8px; }
-      .hyp-bloc summary { cursor: pointer; font-weight: 600; }
-      .hyp { font-size: 13px; opacity: .85; grid-column: 1 / -1; }
-      .recap-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-      .recap-table th, .recap-table td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #d3dce7; }
-      @media print { header, footer, .hero, .outil-section:not(.recap-section), .recap-section button, .recap-section .input-groupe label + input { display: none !important; } .recap-section { box-shadow: none; } }
-      @media (max-width: 768px) {
-        header { flex-wrap: wrap; min-height: 0 !important; padding: 12px 16px !important; gap: 8px; }
-        header nav { display: flex; flex-wrap: wrap; gap: 4px 10px; }
-        .input-row { flex-direction: column; }
-        .resultat-grid { grid-template-columns: 1fr 1fr; }
-      }
-    </style>
-  </head>
-  <body>
-
-    <!-- HEADER -->
-    <header>
-      <div class="header-gauche">
-        <img src="logo-sm.png" alt="Logo Hango Kennedy" class="logo-header" />
-      </div>
-      <div class="header-centre">
-        <img src="photo.jpg" alt="Photo de Hango Kennedy" class="photo-profil" />
-        <p class="header-nom">Hango's Concept</p>
-        <p class="header-titre">Hango Kennedy</p>
-      </div>
-      <div class="header-droite">
-        <nav>
-          <a href="index.html#apropos">À propos</a>
-          <a href="index.html#services">Services</a>
-          <a href="index.html#competences">Compétences</a>
-          <a href="index.html#formations">Formations</a>
-          <a href="index.html#projets">Projets</a>
-          <a href="btp-suite.html">BTP Suite</a>
-          <a href="index.html#contact">Contact</a>
-        </nav>
-      </div>
-    </header>
-
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-contenu">
-        <p class="hero-tag">BTP Suite : espace professionnel (bêta)</p>
-        <h1>Études techniques selon le BAEL 91 révisé 99</h1>
-        <p class="hero-description">Pré-dimensionnement du béton armé aux états limites ultimes, avec les hypothèses et les limites affichées. Destiné aux techniciens, conducteurs et ingénieurs.</p>
-        <div class="hero-boutons">
-          <a href="btp-suite.html" class="btn-principal">Retour à la BTP Suite</a>
-          <a href="outils.html" class="btn-secondaire">Travaux et matériaux (grand public)</a>
-        </div>
-      </div>
-    </section>
-
-    <main>
-      
+<main>
+  <section class="bloc compact">
+    <div class="wrap">
       <div class="outil-section">
         <h2>📐 Pré-dimensionnement BAEL 91 révisé 99</h2>
-        <p class="outil-intro">États limites ultimes, béton armé, acier HA. Outil d'aide : ELS, flèche, armatures transversales de poutre et ancrages ne sont pas vérifiés. La note de calcul reste à valider par l'ingénieur ou le bureau d'études.</p>
+        <p class="outil-intro">Béton armé, acier HA. Outil d'aide au pré-dimensionnement : la note de calcul reste à vérifier et valider par un ingénieur ou un bureau d'études habilité.</p>
         <div class="input-row">
-          <div class="input-groupe"><label>fc28 (MPa)</label><input type="number" id="d-fc" value="25" min="1" step="1" /></div>
-          <div class="input-groupe"><label>Acier fe (MPa)</label><select id="d-fe"><option value="400">400 (HA Fe E400)</option><option value="500">500 (HA Fe E500)</option></select></div>
+          <div class="input-groupe"><label for="d-fc">fc28 (MPa)</label><input type="number" id="d-fc" value="25" min="1" step="1"></div>
+          <div class="input-groupe"><label for="d-fe">Acier fe (MPa)</label><select id="d-fe"><option value="400">400 (HA Fe E400)</option><option value="500">500 (HA Fe E500)</option></select></div>
         </div>
-        <div class="piece-bloc"><h4>Poutre rectangulaire en flexion simple</h4>
+
+        <div class="piece-bloc">
+          <h4>Poutre rectangulaire en flexion simple</h4>
           <div class="input-row">
-            <div class="input-groupe"><label>Largeur b (cm)</label><input type="number" id="p-b" step="1" min="0" placeholder="ex: 20" /></div>
-            <div class="input-groupe"><label>Hauteur totale h (cm)</label><input type="number" id="p-h" step="1" min="0" placeholder="ex: 50" /></div>
-            <div class="input-groupe"><label>Hauteur utile d (cm)</label><input type="number" id="p-d" step="1" min="0" placeholder="ex: 45" /></div>
-            <div class="input-groupe"><label>Portée L (m)</label><input type="number" id="p-l" step="0.1" min="0" placeholder="ex: 5" /></div>
+            <div class="input-groupe"><label for="p-b">Largeur b (cm)</label><input type="number" id="p-b" step="1" min="0" placeholder="ex: 20"></div>
+            <div class="input-groupe"><label for="p-h">Hauteur totale h (cm)</label><input type="number" id="p-h" step="1" min="0" placeholder="ex: 50"></div>
+            <div class="input-groupe"><label for="p-d">Hauteur utile d (cm)</label><input type="number" id="p-d" step="1" min="0" placeholder="ex: 45"></div>
+            <div class="input-groupe"><label for="p-l">Portée L (m)</label><input type="number" id="p-l" step="0.1" min="0" placeholder="ex: 5"></div>
           </div>
           <div class="input-row">
-            <div class="input-groupe"><label>Moment ultime Mu (kN.m)</label><input type="number" id="p-mu" step="1" min="0" placeholder="ex: 100" /></div>
-            <div class="input-groupe"><label>Moment de service Mser (kN.m)</label><input type="number" id="p-ms" step="1" min="0" placeholder="ELS, ex: 73" /></div>
-            <div class="input-groupe"><label>Effort tranchant Vu (kN)</label><input type="number" id="p-vu" step="1" min="0" placeholder="ex: 80" /></div>
-            <div class="input-groupe"><label>Mt / M0 (flèche)</label><input type="number" id="p-mtm0" step="0.05" min="0" value="1" /></div>
+            <div class="input-groupe"><label for="p-mu">Moment ultime Mu (kN.m)</label><input type="number" id="p-mu" step="1" min="0" placeholder="ex: 100"></div>
+            <div class="input-groupe"><label for="p-ms">Moment de service Mser (kN.m)</label><input type="number" id="p-ms" step="1" min="0" placeholder="ELS, ex: 73"></div>
+            <div class="input-groupe"><label for="p-vu">Effort tranchant Vu (kN)</label><input type="number" id="p-vu" step="1" min="0" placeholder="ex: 80"></div>
+            <div class="input-groupe"><label for="p-mtm0">Mt / M0 (flèche)</label><input type="number" id="p-mtm0" step="0.05" min="0" value="1"></div>
           </div>
           <div class="input-row">
-            <div class="input-groupe"><label>Fissuration</label><select id="p-fiss"><option value="peu">Peu préjudiciable</option><option value="prejudiciable">Préjudiciable</option><option value="tres">Très préjudiciable</option></select></div>
-            <div class="input-groupe"><label>Diamètre des barres (mm)</label><select id="p-phi"><option>10</option><option>12</option><option>14</option><option selected>16</option><option>20</option><option>25</option></select></div>
+            <div class="input-groupe"><label for="p-fiss">Fissuration</label><select id="p-fiss"><option value="peu">Peu préjudiciable</option><option value="prejudiciable">Préjudiciable</option><option value="tres">Très préjudiciable</option></select></div>
+            <div class="input-groupe"><label for="p-phi">Diamètre des barres (mm)</label><select id="p-phi"><option>10</option><option>12</option><option>14</option><option selected>16</option><option>20</option><option>25</option></select></div>
           </div>
-          <button class="btn-calculer" onclick="calculerPoutre()">Calculer la poutre</button>
+          <button type="button" class="btn-calculer" onclick="calculerPoutre()">Calculer la poutre</button>
           <div class="resultats" id="resultats-poutre"><div class="resultat-grid" id="grid-poutre"></div></div>
         </div>
-        <div class="piece-bloc" style="border-left-color:#e67e22"><h4>Poteau rectangulaire en compression centrée</h4>
+
+        <div class="piece-bloc" style="border-left-color:var(--orange)">
+          <h4>Poteau rectangulaire en compression centrée</h4>
           <div class="input-row">
-            <div class="input-groupe"><label>Côté a (cm)</label><input type="number" id="c-a" step="1" min="0" placeholder="ex: 25" /></div>
-            <div class="input-groupe"><label>Côté b (cm)</label><input type="number" id="c-b" step="1" min="0" placeholder="ex: 25" /></div>
-            <div class="input-groupe"><label>Longueur de flambement lf (m)</label><input type="number" id="c-lf" step="0.1" min="0" placeholder="ex: 2.5" /></div>
-            <div class="input-groupe"><label>Effort normal Nu (kN)</label><input type="number" id="c-nu" step="10" min="0" placeholder="ex: 1000" /></div>
+            <div class="input-groupe"><label for="c-a">Côté a (cm)</label><input type="number" id="c-a" step="1" min="0" placeholder="ex: 25"></div>
+            <div class="input-groupe"><label for="c-b">Côté b (cm)</label><input type="number" id="c-b" step="1" min="0" placeholder="ex: 25"></div>
+            <div class="input-groupe"><label for="c-lf">Longueur de flambement lf (m)</label><input type="number" id="c-lf" step="0.1" min="0" placeholder="ex: 2.5"></div>
+            <div class="input-groupe"><label for="c-nu">Effort normal Nu (kN)</label><input type="number" id="c-nu" step="10" min="0" placeholder="ex: 1000"></div>
           </div>
-          <button class="btn-calculer" onclick="calculerPoteau()">Calculer le poteau</button>
+          <button type="button" class="btn-calculer" onclick="calculerPoteau()">Calculer le poteau</button>
           <div class="resultats" id="resultats-poteau"><div class="resultat-grid" id="grid-poteau"></div></div>
         </div>
       </div>
 
-      
-        <div class="avertissement">⚠️ Référentiel : BAEL 91 révisé 99, états limites ultimes. Cet espace ne constitue pas une certification de compétence : les notes de calcul doivent être vérifiées et validées par un professionnel habilité. Un test logiciel réussi ne prouve pas la conformité réglementaire.</div>
-    </main>
-    <footer>
-      <img src="logo-sm.png" alt="Logo Hango's Concept" class="logo-footer" />
-      <p>© 2026 Hango's Concept — Hango Kennedy</p>
-    </footer>
-    <script src="btp-bael.js"></script>
-    <script>
-      const $ = id => document.getElementById(id);
-      const RES = {};
-      const fmt = (x, d = 1) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
-      const carte = (val, unite) => `<div class="resultat-carte"><span class="valeur">${val}</span><span class="unite">${unite}</span></div>`;
-      // ======= DIMENSIONNEMENT BAEL =======
-      const AIRE = d => Math.PI * (d / 10) ** 2 / 4;
-      function barres(A, pair) {
-        return [10, 12, 14, 16, 20, 25].map(d => { let n = Math.ceil(A / AIRE(d) - 1e-9); if (pair && n % 2) n++; if (pair && n < 4) n = 4; return n + ' HA' + d + ' (' + fmt(n * AIRE(d), 2) + ' cm²)'; }).join(' · ');
-      }
-      const ST = s => (s.startsWith('conforme') || s.startsWith('vérification dispensée') ? '✅ ' : s === 'non vérifié' ? '➖ ' : '❌ ') + s;
-      function calculerPoutre() {
-        try {
-          const kN = id => $(id).value === '' ? '' : $(id).value / 1000, cm = id => $(id).value === '' ? '' : $(id).value / 100;
-          const r = BAEL.poutreComplete({ fc28: $('d-fc').value, fe: $('d-fe').value, b: $('p-b').value / 100, d: $('p-d').value / 100, h: cm('p-h'), L: $('p-l').value,
-            Mu: $('p-mu').value / 1000, Mser: kN('p-ms'), Vu: kN('p-vu'), mtm0: $('p-mtm0').value, fissuration: $('p-fiss').value, phiL: $('p-phi').value });
-          RES.poutre = { Ast: r.AsFinal };
-          const u = r.elu, t = r.tranchant, s = r.els, f = r.fleche, a = r.ancrage;
-          let h = carte(fmt(u.mu, 3), 'μu (limite ' + fmt(u.muL, 3) + ')') + carte(fmt(u.AstCalc, 2), 'cm² d\'acier tendu à l\'ELU') + carte(fmt(u.Amin, 2), 'cm² minimum (non-fragilité)');
-          if (s) h += carte(fmt(s.AsEls, 2), 'cm² exigés à l\'ELS') + carte(fmt(s.sigmaBc0, 1) + ' / ' + fmt(s.sigmaBcLim, 1), 'MPa : σbc, limite (acier ELU)') + carte(fmt(s.sigmaS0, 0) + ' / ' + (isFinite(s.sigmaSLim) ? fmt(s.sigmaSLim, 0) : 'sans limite'), 'MPa : σs, limite (acier ELU)');
-          h += carte(fmt(r.AsFinal, 2), 'cm² d\'acier tendu retenu');
-          if (t) h += carte(fmt(t.tauU, 2) + ' / ' + fmt(t.tauLim, 2), 'MPa : τu, limite') + carte(fmt(t.ret, 2), 'cm²/m de cadres (At/st)') +
-            carte(fmt(t.st6, 0) + ' / ' + fmt(t.st8, 0), 'cm : espacement des cadres φ6 / φ8') + carte(fmt(t.stMax, 0), 'cm : espacement maximal');
-          h += carte(fmt(a.lsCm, 0), 'cm : scellement droit HA' + a.phiL + ' (' + fmt(a.lsParPhi, 1) + ' φ)') + carte(fmt(a.crochetCm, 0), 'cm : ancrage par crochet normal (0,4 ls)');
-          h += `<p class="hyp"><b>Verdicts</b> : ELU ✅ conforme · Effort tranchant ${ST(r.statuts.tranchant)} · ELS ${ST(r.statuts.els)} · Flèche ${ST(r.statuts.fleche)}.</p>`;
-          h += `<p class="hyp">Choix possibles pour ${fmt(r.AsFinal, 2)} cm² : ${barres(r.AsFinal, false)}.</p>`;
-          if (t && t.phiTMax) h += `<p class="hyp">Diamètre des cadres : au plus ${fmt(t.phiTMax, 1)} mm (h/35, φl, b/10).</p>`;
-          h += `<p class="hyp">⚠️ Non vérifiés : flèche calculée (seule la dispense est examinée), dispositions des barres dans la section, arrêts de barres, appuis, effort tranchant aux appuis (ancrage). Armatures droites, béton sans reprise, HA, section sans acier comprimé.</p>`;
-          $('grid-poutre').innerHTML = h; $('resultats-poutre').style.display = 'block';
-        } catch (e) { delete RES.poutre; $('grid-poutre').innerHTML = `<div class="avertissement" style="grid-column:1/-1">⚠️ ${e.message}</div>`; $('resultats-poutre').style.display = 'block'; }
-      }
-      function calculerPoteau() {
-        try {
-          const r = BAEL.poteau({ fc28: $('d-fc').value, fe: $('d-fe').value, a: $('c-a').value / 100, b: $('c-b').value / 100, lf: $('c-lf').value, Nu: $('c-nu').value / 1000 });
-          RES.poteau = r;
-          $('grid-poteau').innerHTML = carte(fmt(r.lam, 1), 'élancement λ') + carte(fmt(r.alpha, 3), 'coefficient α') +
-            carte(fmt(Math.max(r.AcalcCm2, 0), 2), 'cm² d\'acier calculé') + carte(fmt(r.Amin, 2), 'cm² minimum') + carte(fmt(r.A, 2), 'cm² retenu') +
-            `<p class="hyp">Choix possibles (nombre pair, 4 minimum) : ${barres(r.A, true)}.</p><p class="hyp">Cadres : diamètre au moins le tiers du diamètre des barres longitudinales, espacement au plus ${fmt(r.stMaxCm, 0)} cm (et 15 fois le plus petit diamètre longitudinal).</p>` +
-            (r.avertissements.length ? `<p class="hyp">⚠️ ${r.avertissements.join(' ')}</p>` : '');
-          $('resultats-poteau').style.display = 'block';
-        } catch (e) { delete RES.poteau; $('grid-poteau').innerHTML = `<div class="avertissement" style="grid-column:1/-1">⚠️ ${e.message}</div>`; $('resultats-poteau').style.display = 'block'; }
-      }
+      <div class="avertissement">⚠️ Référentiel : BAEL 91 révisé 99. Cet espace ne constitue pas une certification de compétence : les notes de calcul doivent être vérifiées et validées par un professionnel habilité. Un test logiciel réussi ne prouve pas la conformité réglementaire.</div>
+    </div>
+  </section>
+</main>
 
-    </script>
-  </body>
+<footer>
+  <div class="wrap">
+    <img src="logo-sm.png" width="67" height="38" alt="Logo Hango's Concept">
+    <span>Hango's Concept — Hango Kennedy, dessinateur-projeteur</span>
+    <div class="foot-liens">
+      <a href="index.html#offres">Offres</a>
+      <a href="estimation.html">Estimation</a>
+      <a href="btp-suite.html">BTP Suite</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+    <span>© 2026, Abidjan</span>
+  </div>
+</footer>
+
+<script src="btp-bael.js"></script>
+<script src="portfolio.min.js" defer></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const RES = {};
+  const fmt = (x, d = 1) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const carte = (val, unite) => `<div class="resultat-carte"><span class="valeur">${val}</span><span class="unite">${unite}</span></div>`;
+
+  // ======= DIMENSIONNEMENT BAEL =======
+  const AIRE = d => Math.PI * (d / 10) ** 2 / 4;
+  function barres(A, pair) {
+    return [10, 12, 14, 16, 20, 25].map(d => {
+      let n = Math.ceil(A / AIRE(d) - 1e-9);
+      if (pair && n % 2) n++;
+      if (pair && n < 4) n = 4;
+      return n + ' HA' + d + ' (' + fmt(n * AIRE(d), 2) + ' cm²)';
+    }).join(' · ');
+  }
+  const ST = s => (s.startsWith('conforme') || s.startsWith('vérification dispensée') ? '✅ ' : s === 'non vérifié' ? '➖ ' : '❌ ') + s;
+
+  function calculerPoutre() {
+    try {
+      const kN = id => $(id).value === '' ? '' : $(id).value / 1000;
+      const cm = id => $(id).value === '' ? '' : $(id).value / 100;
+      const r = BAEL.poutreComplete({
+        fc28: $('d-fc').value, fe: $('d-fe').value, b: $('p-b').value / 100, d: $('p-d').value / 100,
+        h: cm('p-h'), L: $('p-l').value, Mu: $('p-mu').value / 1000, Mser: kN('p-ms'), Vu: kN('p-vu'),
+        mtm0: $('p-mtm0').value, fissuration: $('p-fiss').value, phiL: $('p-phi').value
+      });
+      RES.poutre = { Ast: r.AsFinal };
+      const u = r.elu, t = r.tranchant, s = r.els, a = r.ancrage;
+      let h = carte(fmt(u.mu, 3), 'μu (limite ' + fmt(u.muL, 3) + ')') +
+        carte(fmt(u.AstCalc, 2), 'cm² d\'acier tendu à l\'ELU') +
+        carte(fmt(u.Amin, 2), 'cm² minimum (non-fragilité)');
+      if (s) {
+        h += carte(fmt(s.AsEls, 2), 'cm² exigés à l\'ELS') +
+          carte(fmt(s.sigmaBc0, 1) + ' / ' + fmt(s.sigmaBcLim, 1), 'MPa : σbc, limite (acier ELU)') +
+          carte(fmt(s.sigmaS0, 0) + ' / ' + (isFinite(s.sigmaSLim) ? fmt(s.sigmaSLim, 0) : 'sans limite'), 'MPa : σs, limite (acier ELU)');
+      }
+      h += carte(fmt(r.AsFinal, 2), 'cm² d\'acier tendu retenu');
+      if (t) {
+        h += carte(fmt(t.tauU, 2) + ' / ' + fmt(t.tauLim, 2), 'MPa : τu, limite') +
+          carte(fmt(t.ret, 2), 'cm²/m de cadres (At/st)') +
+          carte(fmt(t.st6, 0) + ' / ' + fmt(t.st8, 0), 'cm : espacement des cadres φ6 / φ8') +
+          carte(fmt(t.stMax, 0), 'cm : espacement maximal');
+      }
+      h += carte(fmt(a.lsCm, 0), 'cm : scellement droit HA' + a.phiL + ' (' + fmt(a.lsParPhi, 1) + ' φ)') +
+        carte(fmt(a.crochetCm, 0), 'cm : ancrage par crochet normal (0,4 ls)');
+      h += `<p class="hyp"><b>Verdicts</b> : ELU ✅ conforme · Effort tranchant ${ST(r.statuts.tranchant)} · ELS ${ST(r.statuts.els)} · Flèche ${ST(r.statuts.fleche)}.</p>`;
+      h += `<p class="hyp">Choix possibles pour ${fmt(r.AsFinal, 2)} cm² : ${barres(r.AsFinal, false)}.</p>`;
+      if (t && t.phiTMax) h += `<p class="hyp">Diamètre des cadres : au plus ${fmt(t.phiTMax, 1)} mm (h/35, φl, b/10).</p>`;
+      h += `<p class="hyp">⚠️ Non vérifiés : flèche calculée (seule la dispense est examinée), dispositions des barres dans la section, arrêts de barres, appuis, effort tranchant aux appuis (ancrage). Armatures droites, béton sans reprise, HA, section sans acier comprimé.</p>`;
+      $('grid-poutre').innerHTML = h;
+      $('resultats-poutre').style.display = 'block';
+    } catch (e) {
+      delete RES.poutre;
+      $('grid-poutre').innerHTML = `<div class="avertissement" style="grid-column:1/-1">⚠️ ${e.message}</div>`;
+      $('resultats-poutre').style.display = 'block';
+    }
+  }
+
+  function calculerPoteau() {
+    try {
+      const r = BAEL.poteau({
+        fc28: $('d-fc').value, fe: $('d-fe').value, a: $('c-a').value / 100, b: $('c-b').value / 100,
+        lf: $('c-lf').value, Nu: $('c-nu').value / 1000
+      });
+      RES.poteau = r;
+      $('grid-poteau').innerHTML = carte(fmt(r.lam, 1), 'élancement λ') +
+        carte(fmt(r.alpha, 3), 'coefficient α') +
+        carte(fmt(Math.max(r.AcalcCm2, 0), 2), 'cm² d\'acier calculé') +
+        carte(fmt(r.Amin, 2), 'cm² minimum') +
+        carte(fmt(r.A, 2), 'cm² retenu') +
+        `<p class="hyp">Choix possibles (nombre pair, 4 minimum) : ${barres(r.A, true)}.</p>` +
+        `<p class="hyp">Cadres : diamètre au moins le tiers du diamètre des barres longitudinales, espacement au plus ${fmt(r.stMaxCm, 0)} cm (et 15 fois le plus petit diamètre longitudinal).</p>` +
+        (r.avertissements.length ? `<p class="hyp">⚠️ ${r.avertissements.join(' ')}</p>` : '');
+      $('resultats-poteau').style.display = 'block';
+    } catch (e) {
+      delete RES.poteau;
+      $('grid-poteau').innerHTML = `<div class="avertissement" style="grid-column:1/-1">⚠️ ${e.message}</div>`;
+      $('resultats-poteau').style.display = 'block';
+    }
+  }
+</script>
+</body>
 </html>
