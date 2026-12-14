@@ -7,24 +7,24 @@
   'use strict';
 
   // =========================================================================
-  // TABLE DES RATIOS AU m² DE SURFACE DE PLANCHER — À VALIDER PAR HANGO
+  // TABLE DES RATIOS AU m² DE SURFACE DE PLANCHER — VALIDÉ PAR HANGO (14/12/2026)
   // Valeurs indicatives en F CFA HT / m² (hors terrain, hors VRD).
   // =========================================================================
   const TARIFS_M2 = {
     economique: {
       libelle: 'Économique',
       min: 150000,
-      max: 200000
+      max: 250000
     },
     standard: {
       libelle: 'Standard',
-      min: 230000,
-      max: 320000
+      min: 250000,
+      max: 400000
     },
     'haut-standing': {
       libelle: 'Haut standing',
-      min: 350000,
-      max: 500000
+      min: 400000,
+      max: 800000
     }
   };
 
