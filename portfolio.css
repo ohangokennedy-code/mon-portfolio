@@ -91,7 +91,7 @@ nav a.nav-cta:hover,nav a.nav-cta.actif{filter:brightness(1.1);background:var(--
 .btn.plein-l{width:100%}
 
 /* Cartouche planche */
-.planche{position:absolute;right:28px;bottom:34px;z-index:2;width:min(360px,calc(100% - 44px));background:rgba(8,20,34,.62);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;opacity:0;animation:fondu 1s 1.05s forwards}
+.planche{position:absolute;right:28px;bottom:88px;z-index:2;width:min(360px,calc(100% - 44px));background:rgba(8,20,34,.62);backdrop-filter:blur(10px);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;opacity:0;animation:fondu 1s 1.05s forwards}
 .cartouche{display:grid;grid-template-columns:1fr 1fr}
 .cartouche div{padding:9px 12px;border-bottom:1px solid var(--border);font-size:.85rem}
 .cartouche div:nth-child(odd){border-right:1px solid var(--border)}
@@ -210,7 +210,7 @@ form input:focus,form textarea:focus,form select:focus{border-color:var(--orange
 form button{cursor:pointer}
 
 /* Composants unifiés BTP Suite : calculateurs, études BAEL et estimation */
-.espaces{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.espaces{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .espace{min-height:100%}
 .espace .pour{font-size:.82rem;font-weight:600;color:var(--orange-cl);text-transform:uppercase;letter-spacing:.04em}
 .espace h2{font-size:1.32rem}
@@ -268,7 +268,7 @@ form button{cursor:pointer}
 @media(max-width:460px){.resultat-grid{grid-template-columns:1fr}}
 
 /* Pied de page unifié */
-footer{background:#040a12;color:var(--muted);padding:34px 0;font-size:.92rem;border-top:1px solid var(--border)}
+footer{background:#040a12;color:var(--muted);padding:34px 0 88px;font-size:.92rem;border-top:1px solid var(--border)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
 footer img{height:36px;width:auto;border-radius:3px}
 .foot-liens{display:flex;flex-wrap:wrap;gap:14px}
