@@ -52,9 +52,9 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="kicker">BTP Suite · Travaux et matériaux (bêta)</p>
+    <p class="kicker">BTP Suite · Calculateur de matériaux (accès libre)</p>
     <h1>Estimez les matériaux de votre projet</h1>
-    <p class="desc">Obtenez en quelques clics une estimation des quantités d'agglos, béton, peinture et carrelage nécessaires pour votre construction.</p>
+    <p class="desc">Calculez gratuitement vos quantités indicatives d'agglos, béton (dosage par défaut modifiable selon chantier), peinture et carrelage, avec récapitulatif imprimable.</p>
     <div class="boutons">
       <a href="btp-suite.html" class="btn vide">Retour à la BTP Suite</a>
       <a href="estimation.html" class="btn">Estimer le budget en F CFA</a>
@@ -121,13 +121,16 @@
 
         <button type="button" class="btn-calculer" onclick="calculerAgglos()">Calculer les agglos</button>
 
-        <div class="resultats" id="resultats-agglos">
+        <div class="resultats" id="resultats-agglos" aria-live="polite">
           <h3>📊 Résultats — Agglos</h3>
           <div class="resultat-grid" id="grid-agglos"></div>
           <div class="avertissement">
-            ⚠️ Ces quantités sont des estimations indicatives. Elles incluent les pertes indiquées dans les hypothèses. Pour un devis précis et complet, contactez-moi.
+            ⚠️ Ces quantités sont indicatives et incluent les pertes définies dans les hypothèses. Pour un chiffrage complet poste par poste, demandez un devis DQE + déboursé sec livré en 48 h.
           </div>
-          <a href="index.html#contact" class="btn-devis">📋 Demander un devis complet</a>
+          <div class="est-actions">
+            <a href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20souhaite%20un%20devis%20d%C3%A9taill%C3%A9%20DQE%20en%2048%20h%20pour%20mon%20projet." target="_blank" rel="noopener" class="btn wa-btn" data-offre="Devis 48h depuis outils agglos">Commander un devis détaillé 48 h (WhatsApp)</a>
+            <a href="index.html#offres" class="btn vide">Voir les tarifs DQE 48 h</a>
+          </div>
         </div>
       </div>
 
@@ -261,10 +264,10 @@
           </div>
         </div>
 
-        <details class="hyp-bloc" open><summary>Dosage retenu et hypothèses</summary>
+        <details class="hyp-bloc" open><summary>Dosage par défaut (modifiable selon chantier) et hypothèses</summary>
           <div class="input-row">
-            <div class="input-groupe"><label for="dosage">Résistance du béton</label>
-              <select id="dosage" onchange="majDosage()"><option value="25">fc28 = 25 MPa (béton armé courant)</option><option value="autre">Autre résistance (étude de formulation)</option></select></div>
+            <div class="input-groupe"><label for="dosage">Résistance de référence</label>
+              <select id="dosage" onchange="majDosage()"><option value="25">fc28 = 25 MPa (valeurs par défaut modifiables)</option><option value="autre">Autre résistance (étude de formulation / chantier)</option></select></div>
             <div class="input-groupe"><label for="dos-ciment">Ciment (kg/m³)</label><input type="number" id="dos-ciment" value="350" step="5" min="1" oninput="statutDosage()"></div>
             <div class="input-groupe"><label for="dos-sable">Sable (m³/m³)</label><input type="number" id="dos-sable" value="0.4" step="0.05" min="0.01" oninput="statutDosage()"></div>
             <div class="input-groupe"><label for="dos-gravier">Gravier (m³/m³)</label><input type="number" id="dos-gravier" value="0.8" step="0.05" min="0.01" oninput="statutDosage()"></div>
@@ -274,18 +277,21 @@
             <div class="input-groupe"><label for="brouette">Brouette (litres)</label><input type="number" id="brouette" value="60" step="5" min="10"></div>
           </div>
           <p class="outil-intro" id="dosage-statut"></p>
-          <p class="outil-intro">Référence : BAEL 91 révisé 99. La norme fixe la résistance visée (fc28) ; la composition du béton en découle. Pour fc28 = 25 MPa, la composition type est de 350 kg de ciment, 400 L de sable et 800 L de gravier par m³ de béton en place. Le conducteur de travaux ou l'ingénieur des travaux peut l'adapter aux réalités du terrain ou à l'économie du projet : le récapitulatif l'indique alors. Pour une autre résistance, saisissez la composition de votre étude de formulation.</p>
+          <p class="outil-intro">Aucun dosage de chantier n'est imposé : les valeurs pré-remplies (350 kg de ciment, 0,40 m³ de sable et 0,80 m³ de gravier par m³, courantes pour un béton armé fc28 = 25 MPa selon le référentiel BAEL 91 révisé 99) sont de simples valeurs par défaut librement modifiables selon vos matériaux, votre étude de formulation et les exigences de votre chantier.</p>
         </details>
 
         <button type="button" class="btn-calculer" onclick="calculerBeton()">Calculer le béton</button>
 
-        <div class="resultats" id="resultats-beton">
+        <div class="resultats" id="resultats-beton" aria-live="polite">
           <h3>📊 Résultats — Béton armé</h3>
           <div class="resultat-grid" id="grid-beton"></div>
           <div class="avertissement">
-            ⚠️ Ces quantités sont des estimations indicatives. Elles ne tiennent pas compte des armatures. Pour un devis précis et complet, contactez-moi.
+            ⚠️ Ces quantités sont indicatives (dosage modifiable selon chantier) et n'incluent pas les armatures. Pour un chiffrage complet poste par poste, demandez un devis DQE + déboursé sec livré en 48 h.
           </div>
-          <a href="index.html#contact" class="btn-devis">📋 Demander un devis complet</a>
+          <div class="est-actions">
+            <a href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20souhaite%20un%20devis%20d%C3%A9taill%C3%A9%20DQE%20en%2048%20h%20pour%20mon%20projet." target="_blank" rel="noopener" class="btn wa-btn" data-offre="Devis 48h depuis outils beton">Commander un devis détaillé 48 h (WhatsApp)</a>
+            <a href="index.html#offres" class="btn vide">Voir les tarifs DQE 48 h</a>
+          </div>
         </div>
       </div>
 
@@ -315,13 +321,16 @@
         </div>
         <button type="button" class="btn-calculer" onclick="calculerPeinture()">Calculer la peinture</button>
 
-        <div class="resultats" id="resultats-peinture">
+        <div class="resultats" id="resultats-peinture" aria-live="polite">
           <h3>📊 Résultats — Peinture</h3>
           <div class="resultat-grid" id="grid-peinture"></div>
           <div class="avertissement">
-            ⚠️ Ces quantités sont des estimations indicatives. La consommation réelle peut varier selon la qualité de la peinture et l'état des surfaces. Pour un devis précis, contactez-moi.
+            ⚠️ Ces quantités sont indicatives. La consommation réelle varie selon la qualité de la peinture et l'état des supports. Pour un chiffrage complet, demandez un devis DQE + déboursé sec en 48 h.
           </div>
-          <a href="index.html#contact" class="btn-devis">📋 Demander un devis complet</a>
+          <div class="est-actions">
+            <a href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20souhaite%20un%20devis%20d%C3%A9taill%C3%A9%20DQE%20en%2048%20h%20pour%20mon%20projet." target="_blank" rel="noopener" class="btn wa-btn" data-offre="Devis 48h depuis outils peinture">Commander un devis détaillé 48 h (WhatsApp)</a>
+            <a href="index.html#offres" class="btn vide">Voir les tarifs DQE 48 h</a>
+          </div>
         </div>
       </div>
 
@@ -341,13 +350,16 @@
 
         <button type="button" class="btn-calculer" onclick="calculerCarrelage()">Calculer le carrelage</button>
 
-        <div class="resultats" id="resultats-carrelage">
+        <div class="resultats" id="resultats-carrelage" aria-live="polite">
           <h3>📊 Résultats — Carrelage</h3>
           <div class="resultat-grid" id="grid-carrelage"></div>
           <div class="avertissement">
-            ⚠️ Ces quantités incluent les pertes indiquées. Pour un devis précis, contactez-moi.
+            ⚠️ Ces quantités incluent les pertes indiquées. Pour un chiffrage complet poste par poste, demandez un devis DQE + déboursé sec livré en 48 h.
           </div>
-          <a href="index.html#contact" class="btn-devis">📋 Demander un devis complet</a>
+          <div class="est-actions">
+            <a href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20souhaite%20un%20devis%20d%C3%A9taill%C3%A9%20DQE%20en%2048%20h%20pour%20mon%20projet." target="_blank" rel="noopener" class="btn wa-btn" data-offre="Devis 48h depuis outils carrelage">Commander un devis détaillé 48 h (WhatsApp)</a>
+            <a href="index.html#offres" class="btn vide">Voir les tarifs DQE 48 h</a>
+          </div>
         </div>
       </div>
 
@@ -357,8 +369,14 @@
         <p class="outil-intro">Rassemble les calculs effectués ci-dessus, sans additionner des quantités de nature différente.</p>
         <div class="input-groupe"><label for="nom-projet">Nom du projet</label><input type="text" id="nom-projet" placeholder="ex: Villa F4, Séguéla"></div>
         <button type="button" class="btn-calculer" onclick="faireRecap()">Générer le récapitulatif</button>
-        <div class="resultats" id="resultats-recap" style="display:none"><div id="contenu-recap"></div>
-          <button type="button" class="btn-calculer" onclick="window.print()" style="margin-top:14px">🖨️ Imprimer ou enregistrer en PDF</button></div>
+        <div class="resultats" id="resultats-recap" style="display:none" aria-live="polite">
+          <div id="contenu-recap"></div>
+          <div class="est-actions" id="actions-recap" style="display:none">
+            <button type="button" class="btn" onclick="window.print()">🖨️ Imprimer ou enregistrer en PDF</button>
+            <a id="wa-recap" href="https://wa.me/2250564606742?text=Bonjour%20Hango%2C%20je%20souhaite%20un%20devis%20d%C3%A9taill%C3%A9%20DQE%20en%2048%20h." target="_blank" rel="noopener" class="btn wa-btn" data-offre="Devis 48h depuis recap outils">Demander un devis DQE 48 h (WhatsApp)</a>
+            <a href="index.html#offres" class="btn vide">Voir les tarifs (dès 50 000 F CFA)</a>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -477,20 +495,28 @@
   const fmt = (x, d = 1) => x.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const carte = (val, unite) => `<div class="resultat-carte"><span class="valeur">${val}</span><span class="unite">${unite}</span></div>`;
   function montrer(id, html) { $('grid-' + id).innerHTML = html; $('resultats-' + id).style.display = 'block'; }
-  function erreur(id, msg) { montrer(id, `<div class="avertissement" style="grid-column:1/-1">⚠️ ${msg}</div>`); }
+  function erreur(id, msg) { montrer(id, `<div class="avertissement erreur" style="grid-column:1/-1">⚠️ ${msg}</div>`); }
 
   // ======= LECTURE DES SAISIES =======
   function lireAgglos() {
     const baies = [];
     document.querySelectorAll('#portes-container .piece-bloc, #fenetres-container .piece-bloc, #vides-container .piece-bloc').forEach(b => {
-      baies.push({ l: b.querySelector('.baie-l').value, h: b.querySelector('.baie-h').value, n: b.querySelector('.baie-n').value, empl: b.querySelector('.baie-e').value });
+      const l = b.querySelector('.baie-l').value, h = b.querySelector('.baie-h').value, n = b.querySelector('.baie-n').value;
+      if (parseFloat(l) < 0 || parseFloat(h) < 0 || parseFloat(n) < 0) {
+        throw new Error('Les dimensions et le nombre de baies doivent être positifs ou nuls.');
+      }
+      baies.push({ l, h, n, empl: b.querySelector('.baie-e').value });
     });
     const pieces = [...document.querySelectorAll('#pieces-container .piece-bloc')].map(p => ({
       l: p.querySelector('.piece-l').value, w: p.querySelector('.piece-w').value, p: p.querySelector('.piece-p').value }));
+    const bh = parseFloat($('bloc-h').value), bl = parseFloat($('bloc-l').value), bj = parseFloat($('bloc-joint').value), bp = parseFloat($('agglos-pertes').value);
+    if (!(bh > 0) || !(bl > 0)) throw new Error('Hypothèses agglos : la hauteur et la longueur de l\'agglo doivent être supérieures à 0 cm.');
+    if (!Number.isFinite(bj) || bj < 0) throw new Error('Hypothèses agglos : l\'épaisseur du joint doit être supérieure ou égale à 0 cm.');
+    if (!Number.isFinite(bp) || bp < 0) throw new Error('Hypothèses agglos : le pourcentage de pertes doit être supérieur ou égal à 0 %.');
     return BTP.agglos({
       pieces, baies, hauteur: $('hauteur-murs').value, perimetreExt: $('perimetre-ext').value,
-      typeExt: $('type-ext').value, typeInt: $('type-int').value, pertesPct: $('agglos-pertes').value,
-      bloc: { h: $('bloc-h').value / 100, l: $('bloc-l').value / 100, joint: $('bloc-joint').value / 100 }
+      typeExt: $('type-ext').value, typeInt: $('type-int').value, pertesPct: bp,
+      bloc: { h: bh / 100, l: bl / 100, joint: bj / 100 }
     });
   }
 
@@ -515,8 +541,8 @@
   }
   function statutDosage() {
     const autre = $('dosage').value !== '25';
-    $('dosage-statut').innerHTML = autre ? '<b>Composition issue d\'une étude de formulation</b> à saisir ci-dessous.'
-      : (dosageAdapte() ? '<b>Dosage adapté</b> par rapport à la composition type (décision du conducteur ou de l\'ingénieur des travaux).' : '<b>Composition type BAEL 91 r99</b> pour fc28 = 25 MPa.');
+    $('dosage-statut').innerHTML = autre ? '<b>Composition libre</b> (issue de votre étude de formulation ou pratique de chantier).'
+      : (dosageAdapte() ? '<b>Dosage personnalisé</b> saisi selon votre chantier.' : '<b>Valeurs par défaut modifiables</b> (350 kg/m³ de ciment, 0,40 m³ de sable, 0,80 m³ de gravier — adaptables librement selon votre chantier).');
   }
   function majDosage() {
     if ($('dosage').value === '25') { const t = BTP.DOSAGES[25]; $('dos-ciment').value = t.ciment; $('dos-sable').value = t.sable; $('dos-gravier').value = t.gravier; }
@@ -584,13 +610,19 @@
     const l = [];
     const a = RES.agglos, b = RES.beton, p = RES.peinture, c = RES.carrelage;
     if (a) { l.push(['Agglos murs extérieurs (' + a.typeExt + ' cm)', a.nExt, 'agglos']); l.push(['Agglos cloisons (' + a.typeInt + ' cm)', a.nInt, 'agglos']); }
-    if (b) { l.push(['Béton à approvisionner', fmt(b.vAppro, 2), 'm³']); l.push(['Ciment (' + fmt(b.cimentKgM3, 0) + ' kg/m³ ; ' + b.statut.replace(/\.$/, '').toLowerCase() + ')', b.sacs, 'sacs de 50 kg']); l.push(['Sable', fmt(b.sableM3, 2), 'm³']); l.push(['Gravier', fmt(b.gravierM3, 2), 'm³']); }
+    if (b) { l.push(['Béton à approvisionner', fmt(b.vAppro, 2), 'm³']); l.push(['Ciment (' + fmt(b.cimentKgM3, 0) + ' kg/m³ · dosage saisi)', b.sacs, 'sacs de 50 kg']); l.push(['Sable', fmt(b.sableM3, 2), 'm³']); l.push(['Gravier', fmt(b.gravierM3, 2), 'm³']); }
     if (p) l.push(['Peinture (' + p.couches + ' couches)', p.litres, 'litres']);
     if (c) { l.push(['Carrelage', c.cartons, 'cartons']); l.push(['Carreaux', c.carreaux, 'carreaux']); }
     const nom = $('nom-projet').value.trim() || 'Projet sans nom';
-    $('contenu-recap').innerHTML = l.length
-      ? `<h3>${nom.replace(/</g, '&lt;')}</h3><p class="outil-intro">Quantités calculées avec les dosages et hypothèses saisis, à valider par le conducteur ou l'ingénieur des travaux. Estimation indicative du ${new Date().toLocaleDateString('fr-FR')}. Hango's Concept, BTP Suite.</p><table class="recap-table"><tr><th>Matériau</th><th>Quantité</th><th>Unité</th></tr>${l.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</table>`
-      : '<div class="avertissement">⚠️ Lancez d\'abord au moins un calcul ci-dessus.</div>';
+    if (l.length) {
+      $('contenu-recap').innerHTML = `<h3>${nom.replace(/</g, '&lt;')}</h3><p class="outil-intro">Quantités indicatives calculées avec les dosages et hypothèses que vous avez saisis (aucun dosage de chantier imposé), à valider par votre ingénieur ou responsable de chantier. Estimation du ${new Date().toLocaleDateString('fr-FR')} — Hango's Concept, BTP Suite.</p><table class="recap-table"><thead><tr><th>Matériau</th><th>Quantité</th><th>Unité</th></tr></thead><tbody>${l.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</tbody></table>`;
+      const resumeWA = 'Bonjour Hango, je souhaite un devis détaillé DQE + déboursé sec en 48 h pour le projet « ' + nom + ' ».\nRécapitulatif indicatif calculé sur BTP Suite :\n' + l.map(x => '- ' + x[0] + ' : ' + x[1] + ' ' + x[2]).join('\n');
+      $('wa-recap').href = 'https://wa.me/2250564606742?text=' + encodeURIComponent(resumeWA);
+      $('actions-recap').style.display = 'flex';
+    } else {
+      $('contenu-recap').innerHTML = '<div class="avertissement erreur">⚠️ Lancez d\'abord au moins un calcul ci-dessus (agglos, béton, peinture ou carrelage) avant de générer le récapitulatif.</div>';
+      $('actions-recap').style.display = 'none';
+    }
     $('resultats-recap').style.display = 'block';
   }
 

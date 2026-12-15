@@ -83,9 +83,9 @@
             <div class="input-groupe">
               <label for="est-gamme">Gamme de finition</label>
               <select id="est-gamme" name="gamme">
-                <option value="economique">Économique</option>
-                <option value="standard" selected>Standard</option>
-                <option value="haut-standing">Haut standing</option>
+                <option value="economique">Économique (150 000 – 250 000 F CFA/m²)</option>
+                <option value="standard" selected>Standard (250 000 – 400 000 F CFA/m²)</option>
+                <option value="haut-standing">Haut standing (400 000 – 800 000 F CFA/m²)</option>
               </select>
             </div>
           </div>
@@ -101,6 +101,8 @@
             </div>
           </div>
 
+          <p class="est-aide">Ratios indicatifs HT (hors terrain et VRD) : Économique 150 000–250 000 · Standard 250 000–400 000 · Haut standing 400 000–800 000 F CFA/m², avec majoration structurelle de +5 % par niveau au-delà du RDC.</p>
+
           <button class="btn-calculer" type="submit">Calculer ma fourchette indicative</button>
         </form>
 
@@ -111,7 +113,7 @@
       </div>
 
       <div class="avertissement">
-        <strong>À noter :</strong> cette estimation est indicative, exprimée en <strong>F CFA HT, hors terrain et hors VRD</strong> (voirie et réseaux divers). Le coût réel dépend de la nature du sol, de la complexité architecturale, des matériaux retenus et de la localisation du chantier. Pour un chiffrage fiable poste par poste, demandez un devis DQE + déboursé sec livré sous 48 h.
+        <strong>À noter :</strong> cette estimation est indicative, exprimée en <strong>F CFA HT, hors terrain et hors VRD</strong> (voirie et réseaux divers). Le coût réel dépend de la nature du sol, de la complexité architecturale, des matériaux retenus et de la localisation du chantier. Pour un chiffrage fiable poste par poste, demandez un <a href="index.html#offres">devis DQE + déboursé sec livré sous 48 h</a> (dès 50 000 F CFA, déduit si vous commandez ensuite vos plans ou la 3D).
       </div>
     </div>
   </section>
@@ -147,23 +149,25 @@
     const fmtCFA = n => Math.round(n).toLocaleString('fr-FR') + ' F CFA';
     const fmtNum = n => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: 2 });
 
-    // Ajuste le nombre de niveaux par défaut quand l'utilisateur change le type de bâtiment
+    // Suggère le nombre de niveaux adapté au type choisi (sans bloquer la modification manuelle)
     selType.addEventListener('change', () => {
       const def = BTP_ESTIMATION.TYPES_PROJET[selType.value];
       if (!def) return;
-      const cur = Number(inputNiveaux.value) || 1;
-      if (selType.value === 'villa-basse') inputNiveaux.value = 1;
-      else if (selType.value === 'villa-duplex' && cur < 2) inputNiveaux.value = 2;
-      else if (selType.value === 'immeuble' && cur < 3) inputNiveaux.value = 3;
+      inputNiveaux.value = def.niveauxDefaut;
     });
 
     function calculer(e) {
       if (e) e.preventDefault();
       try {
+        const surfBrut = inputSurface.value.trim();
+        const nivBrut = inputNiveaux.value.trim();
+        if (!surfBrut) throw new Error('Veuillez renseigner la surface bâtie par niveau (entre 1 et 5 000 m²).');
+        if (!nivBrut) throw new Error('Veuillez renseigner le nombre de niveaux (entier entre 1 et 10).');
+
         const r = BTP_ESTIMATION.estimer({
           type: selType.value,
-          surfaceParNiveau: Number(inputSurface.value),
-          niveaux: Number(inputNiveaux.value),
+          surfaceParNiveau: Number(surfBrut),
+          niveaux: Number(nivBrut),
           gamme: selGamme.value
         });
 
@@ -187,11 +191,12 @@
           '<div class="resultat-grid">' +
             '<div class="resultat-carte"><span class="valeur">' + fmtNum(r.surfaceTotale) + ' m²</span><span class="unite">Surface de plancher totale (' + r.niveaux + ' niveau' + (r.niveaux > 1 ? 'x' : '') + ')</span></div>' +
             '<div class="resultat-carte"><span class="valeur">' + fmtNum(r.tarifMinM2) + ' – ' + fmtNum(r.tarifMaxM2) + '</span><span class="unite">Ratio de base (F CFA HT / m²)</span></div>' +
-            '<div class="resultat-carte"><span class="valeur">' + (majorationPct > 0 ? '+' + majorationPct + ' %' : 'RDC seul') + '</span><span class="unite">Coefficient structurel d\'étage</span></div>' +
+            '<div class="resultat-carte"><span class="valeur">' + (majorationPct > 0 ? '+' + majorationPct + ' %' : 'RDC seul') + '</span><span class="unite">Majoration structurelle d\'étage</span></div>' +
           '</div>' +
+          '<p class="est-aide">Besoin d\'un chiffrage précis poste par poste ? Devis DQE + déboursé sec livré en 48 h (dès 50 000 F CFA, déduit si vous commandez ensuite vos plans ou la 3D).</p>' +
           '<div class="est-actions">' +
-            '<a class="btn" href="' + urlWA + '" target="_blank" rel="noopener" data-offre="Devis 48h depuis estimation">Recevoir mon devis détaillé en 48 h (WhatsApp)</a>' +
-            '<a class="btn vide" href="index.html#contact">Passer par le formulaire de contact</a>' +
+            '<a class="btn wa-btn" href="' + urlWA + '" target="_blank" rel="noopener" data-offre="Devis 48h depuis estimation">Recevoir mon devis détaillé en 48 h (WhatsApp)</a>' +
+            '<a class="btn vide" href="index.html#offres">Voir les tarifs et offres</a>' +
           '</div>';
 
         boxRes.style.display = 'block';
@@ -205,7 +210,7 @@
           });
         }
       } catch (err) {
-        contenu.innerHTML = '<div class="avertissement">⚠️ ' + err.message + '</div>';
+        contenu.innerHTML = '<div class="avertissement erreur">⚠️ ' + err.message + '</div>';
         boxRes.style.display = 'block';
       }
     }

@@ -45,7 +45,7 @@
   }
 
   /* ---------- 2. BÉTON ---------- */
-  /* Dimensionnement : BAEL 91 r99 (voir btp-bael.js). Composition type pour fc28 = 25 MPa ; toute autre résistance relève d'une étude de formulation. Adaptation au chantier : décision du conducteur ou de l'ingénieur des travaux. */
+  /* Référentiel : BAEL 91 r99 (voir btp-bael.js). Valeurs par défaut modifiables pour fc28 = 25 MPa ; aucun dosage de chantier n'est imposé (adaptation libre selon étude de formulation et chantier). */
   const DOSAGES = { 25: { ciment: 350, sable: 0.40, gravier: 0.80 } }; // fc28 = 25 MPa (BAEL 91 r99) : composition type du béton armé courant
   function beton(o) {
     const d = o.dosage || DOSAGES[25];

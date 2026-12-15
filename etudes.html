@@ -52,12 +52,12 @@
 
 <section class="hero">
   <div class="wrap">
-    <p class="kicker">BTP Suite · Espace professionnel (bêta)</p>
+    <p class="kicker">BTP Suite · Espace professionnel (BAEL 91 révisé 99)</p>
     <h1>Études techniques selon le BAEL 91 révisé 99</h1>
-    <p class="desc">Pré-dimensionnement du béton armé (poutres et poteaux), avec hypothèses et limites affichées. Destiné aux techniciens, projeteurs et ingénieurs. Eurocode 2 à venir.</p>
+    <p class="desc">Pré-dimensionnement du béton armé (poutres et poteaux), avec hypothèses, unités et verdicts affichés. Destiné aux techniciens, projeteurs et ingénieurs. Eurocode 2 à venir.</p>
     <div class="boutons">
       <a href="btp-suite.html" class="btn vide">Retour à la BTP Suite</a>
-      <a href="outils.html" class="btn vide">Travaux et matériaux (grand public)</a>
+      <a href="outils.html" class="btn vide">Calculateur de matériaux</a>
     </div>
   </div>
 </section>
@@ -67,44 +67,51 @@
     <div class="wrap">
       <div class="outil-section">
         <h2>📐 Pré-dimensionnement BAEL 91 révisé 99</h2>
-        <p class="outil-intro">Béton armé, acier HA. Outil d'aide au pré-dimensionnement : la note de calcul reste à vérifier et valider par un ingénieur ou un bureau d'études habilité.</p>
+        <p class="outil-intro">Béton armé, acier HA. Les champs sont pré-remplis avec un exemple réaliste modifiable librement. Outil d'aide au pré-dimensionnement : la note de calcul reste à vérifier et valider par un ingénieur ou un bureau d'études habilité.</p>
         <div class="input-row">
-          <div class="input-groupe"><label for="d-fc">fc28 (MPa)</label><input type="number" id="d-fc" value="25" min="1" step="1"></div>
+          <div class="input-groupe"><label for="d-fc">fc28 (MPa)</label><input type="number" id="d-fc" value="25" min="1" max="60" step="1"></div>
           <div class="input-groupe"><label for="d-fe">Acier fe (MPa)</label><select id="d-fe"><option value="400">400 (HA Fe E400)</option><option value="500">500 (HA Fe E500)</option></select></div>
         </div>
+        <p class="est-aide">Unités de saisie : dimensions de section en <strong>cm</strong>, portées/longueurs en <strong>m</strong>, moments en <strong>kN·m</strong> (convertis en MN·m), efforts en <strong>kN</strong> (convertis en MN), contraintes en <strong>MPa</strong> et sections d'acier en <strong>cm²</strong>.</p>
 
         <div class="piece-bloc">
           <h4>Poutre rectangulaire en flexion simple</h4>
           <div class="input-row">
-            <div class="input-groupe"><label for="p-b">Largeur b (cm)</label><input type="number" id="p-b" step="1" min="0" placeholder="ex: 20"></div>
-            <div class="input-groupe"><label for="p-h">Hauteur totale h (cm)</label><input type="number" id="p-h" step="1" min="0" placeholder="ex: 50"></div>
-            <div class="input-groupe"><label for="p-d">Hauteur utile d (cm)</label><input type="number" id="p-d" step="1" min="0" placeholder="ex: 45"></div>
-            <div class="input-groupe"><label for="p-l">Portée L (m)</label><input type="number" id="p-l" step="0.1" min="0" placeholder="ex: 5"></div>
+            <div class="input-groupe"><label for="p-b">Largeur b (cm) *</label><input type="number" id="p-b" step="1" min="1" value="20" placeholder="ex: 20"></div>
+            <div class="input-groupe"><label for="p-h">Hauteur totale h (cm)</label><input type="number" id="p-h" step="1" min="1" value="50" placeholder="ex: 50"></div>
+            <div class="input-groupe"><label for="p-d">Hauteur utile d (cm) *</label><input type="number" id="p-d" step="1" min="1" value="45" placeholder="ex: 45"></div>
+            <div class="input-groupe"><label for="p-l">Portée L (m)</label><input type="number" id="p-l" step="0.1" min="0" value="5" placeholder="ex: 5"></div>
           </div>
           <div class="input-row">
-            <div class="input-groupe"><label for="p-mu">Moment ultime Mu (kN.m)</label><input type="number" id="p-mu" step="1" min="0" placeholder="ex: 100"></div>
-            <div class="input-groupe"><label for="p-ms">Moment de service Mser (kN.m)</label><input type="number" id="p-ms" step="1" min="0" placeholder="ELS, ex: 73"></div>
-            <div class="input-groupe"><label for="p-vu">Effort tranchant Vu (kN)</label><input type="number" id="p-vu" step="1" min="0" placeholder="ex: 80"></div>
+            <div class="input-groupe"><label for="p-mu">Moment ultime Mu (kN·m) *</label><input type="number" id="p-mu" step="1" min="0" value="100" placeholder="ex: 100"></div>
+            <div class="input-groupe"><label for="p-ms">Moment de service Mser (kN·m)</label><input type="number" id="p-ms" step="1" min="0" value="73" placeholder="ELS, ex: 73"></div>
+            <div class="input-groupe"><label for="p-vu">Effort tranchant Vu (kN)</label><input type="number" id="p-vu" step="1" min="0" value="80" placeholder="ex: 80"></div>
             <div class="input-groupe"><label for="p-mtm0">Mt / M0 (flèche)</label><input type="number" id="p-mtm0" step="0.05" min="0" value="1"></div>
           </div>
           <div class="input-row">
-            <div class="input-groupe"><label for="p-fiss">Fissuration</label><select id="p-fiss"><option value="peu">Peu préjudiciable</option><option value="prejudiciable">Préjudiciable</option><option value="tres">Très préjudiciable</option></select></div>
+            <div class="input-groupe"><label for="p-fiss">Fissuration</label><select id="p-fiss"><option value="peu">Peu préjudiciable</option><option value="prejudiciable" selected>Préjudiciable</option><option value="tres">Très préjudiciable</option></select></div>
             <div class="input-groupe"><label for="p-phi">Diamètre des barres (mm)</label><select id="p-phi"><option>10</option><option>12</option><option>14</option><option selected>16</option><option>20</option><option>25</option></select></div>
           </div>
-          <button type="button" class="btn-calculer" onclick="calculerPoutre()">Calculer la poutre</button>
-          <div class="resultats" id="resultats-poutre"><div class="resultat-grid" id="grid-poutre"></div></div>
+          <div class="outil-actions">
+            <button type="button" class="btn-calculer" onclick="calculerPoutre()">Calculer la poutre</button>
+            <button type="button" class="btn-secondaire" onclick="exemplePoutre()">Exemple type</button>
+          </div>
+          <div class="resultats" id="resultats-poutre" aria-live="polite"><div class="resultat-grid" id="grid-poutre"></div></div>
         </div>
 
         <div class="piece-bloc" style="border-left-color:var(--orange)">
           <h4>Poteau rectangulaire en compression centrée</h4>
           <div class="input-row">
-            <div class="input-groupe"><label for="c-a">Côté a (cm)</label><input type="number" id="c-a" step="1" min="0" placeholder="ex: 25"></div>
-            <div class="input-groupe"><label for="c-b">Côté b (cm)</label><input type="number" id="c-b" step="1" min="0" placeholder="ex: 25"></div>
-            <div class="input-groupe"><label for="c-lf">Longueur de flambement lf (m)</label><input type="number" id="c-lf" step="0.1" min="0" placeholder="ex: 2.5"></div>
-            <div class="input-groupe"><label for="c-nu">Effort normal Nu (kN)</label><input type="number" id="c-nu" step="10" min="0" placeholder="ex: 1000"></div>
+            <div class="input-groupe"><label for="c-a">Côté a (cm) *</label><input type="number" id="c-a" step="1" min="1" value="25" placeholder="ex: 25"></div>
+            <div class="input-groupe"><label for="c-b">Côté b (cm) *</label><input type="number" id="c-b" step="1" min="1" value="25" placeholder="ex: 25"></div>
+            <div class="input-groupe"><label for="c-lf">Longueur de flambement lf (m) *</label><input type="number" id="c-lf" step="0.1" min="0.1" value="2.5" placeholder="ex: 2.5"></div>
+            <div class="input-groupe"><label for="c-nu">Effort normal Nu (kN) *</label><input type="number" id="c-nu" step="10" min="1" value="1000" placeholder="ex: 1000"></div>
           </div>
-          <button type="button" class="btn-calculer" onclick="calculerPoteau()">Calculer le poteau</button>
-          <div class="resultats" id="resultats-poteau"><div class="resultat-grid" id="grid-poteau"></div></div>
+          <div class="outil-actions">
+            <button type="button" class="btn-calculer" onclick="calculerPoteau()">Calculer le poteau</button>
+            <button type="button" class="btn-secondaire" onclick="exemplePoteau()">Exemple type</button>
+          </div>
+          <div class="resultats" id="resultats-poteau" aria-live="polite"><div class="resultat-grid" id="grid-poteau"></div></div>
         </div>
       </div>
 
@@ -147,67 +154,149 @@
     }).join(' · ');
   }
   const ST = s => (s.startsWith('conforme') || s.startsWith('vérification dispensée') ? '✅ ' : s === 'non vérifié' ? '➖ ' : '❌ ') + s;
+  const PILL = (label, s) => {
+    const cls = s.startsWith('conforme avec') ? 'warn' : (s.startsWith('conforme') || s.startsWith('vérification dispensée') ? 'ok' : (s === 'non vérifié' ? '' : 'ko'));
+    return `<span class="verdict-pill ${cls}"><strong>${label} :</strong> ${ST(s)}</span>`;
+  };
+
+  function lireRequis(id, nom, { max = Infinity } = {}) {
+    const brut = $(id).value.trim();
+    if (!brut) throw new Error(nom + ' : champ obligatoire. Renseignez une valeur ou cliquez sur « Exemple type ».');
+    const x = parseFloat(brut);
+    if (!Number.isFinite(x) || x <= 0) throw new Error(nom + ' : la valeur doit être supérieure à 0.');
+    if (x > max) throw new Error(nom + ' : la valeur doit être au plus ' + max + '.');
+    return x;
+  }
+
+  function lireOptionnel(id, nom, { strict = false } = {}) {
+    const brut = $(id).value.trim();
+    if (!brut) return '';
+    const x = parseFloat(brut);
+    if (!Number.isFinite(x) || x < 0 || (strict && x === 0)) {
+      throw new Error(nom + ' : valeur invalide (doit être ' + (strict ? 'supérieure à 0' : 'positive ou nulle') + ').');
+    }
+    return x;
+  }
+
+  function exemplePoutre() {
+    $('d-fc').value = 25;
+    $('d-fe').value = '400';
+    $('p-b').value = 20;
+    $('p-h').value = 50;
+    $('p-d').value = 45;
+    $('p-l').value = 5;
+    $('p-mu').value = 100;
+    $('p-ms').value = 73;
+    $('p-vu').value = 80;
+    $('p-mtm0').value = 1;
+    $('p-fiss').value = 'prejudiciable';
+    $('p-phi').value = '16';
+    calculerPoutre();
+  }
+
+  function exemplePoteau() {
+    $('d-fc').value = 25;
+    $('d-fe').value = '400';
+    $('c-a').value = 25;
+    $('c-b').value = 25;
+    $('c-lf').value = 2.5;
+    $('c-nu').value = 1000;
+    calculerPoteau();
+  }
 
   function calculerPoutre() {
     try {
-      const kN = id => $(id).value === '' ? '' : $(id).value / 1000;
-      const cm = id => $(id).value === '' ? '' : $(id).value / 100;
+      const fc28 = lireRequis('d-fc', 'fc28 (MPa)', { max: 60 });
+      const bCm = lireRequis('p-b', 'Largeur b (cm)');
+      const dCm = lireRequis('p-d', 'Hauteur utile d (cm)');
+      const hCm = lireOptionnel('p-h', 'Hauteur totale h (cm)', { strict: true });
+      const lM = lireOptionnel('p-l', 'Portée L (m)', { strict: true });
+      const muKNm = lireRequis('p-mu', 'Moment ultime Mu (kN·m)');
+      const msKNm = lireOptionnel('p-ms', 'Moment de service Mser (kN·m)');
+      const vuKN = lireOptionnel('p-vu', 'Effort tranchant Vu (kN)');
+      const mtm0 = lireOptionnel('p-mtm0', 'Ratio Mt / M0', { strict: true });
+
+      if (hCm !== '' && hCm <= dCm) {
+        throw new Error('La hauteur totale h (' + hCm + ' cm) doit être strictement supérieure à la hauteur utile d (' + dCm + ' cm).');
+      }
+
       const r = BAEL.poutreComplete({
-        fc28: $('d-fc').value, fe: $('d-fe').value, b: $('p-b').value / 100, d: $('p-d').value / 100,
-        h: cm('p-h'), L: $('p-l').value, Mu: $('p-mu').value / 1000, Mser: kN('p-ms'), Vu: kN('p-vu'),
-        mtm0: $('p-mtm0').value, fissuration: $('p-fiss').value, phiL: $('p-phi').value
+        fc28, fe: $('d-fe').value, b: bCm / 100, d: dCm / 100,
+        h: hCm === '' ? '' : hCm / 100, L: lM, Mu: muKNm / 1000,
+        Mser: msKNm === '' ? '' : msKNm / 1000, Vu: vuKN === '' ? '' : vuKN / 1000,
+        mtm0: mtm0 === '' ? 1 : mtm0, fissuration: $('p-fiss').value, phiL: $('p-phi').value
       });
       RES.poutre = { Ast: r.AsFinal };
       const u = r.elu, t = r.tranchant, s = r.els, a = r.ancrage;
-      let h = carte(fmt(u.mu, 3), 'μu (limite ' + fmt(u.muL, 3) + ')') +
+      let h = '<div class="verdicts-barre">' +
+        PILL('ELU', 'conforme') +
+        PILL('ELS', r.statuts.els) +
+        PILL('Tranchant', r.statuts.tranchant) +
+        PILL('Flèche', r.statuts.fleche) +
+        '</div>';
+      h += carte(fmt(u.mu, 3), 'μu (limite ' + fmt(u.muL, 3) + ')') +
         carte(fmt(u.AstCalc, 2), 'cm² d\'acier tendu à l\'ELU') +
         carte(fmt(u.Amin, 2), 'cm² minimum (non-fragilité)');
       if (s) {
         h += carte(fmt(s.AsEls, 2), 'cm² exigés à l\'ELS') +
-          carte(fmt(s.sigmaBc0, 1) + ' / ' + fmt(s.sigmaBcLim, 1), 'MPa : σbc, limite (acier ELU)') +
-          carte(fmt(s.sigmaS0, 0) + ' / ' + (isFinite(s.sigmaSLim) ? fmt(s.sigmaSLim, 0) : 'sans limite'), 'MPa : σs, limite (acier ELU)');
+          carte(fmt(s.sigmaBc0, 1) + ' / ' + fmt(s.sigmaBcLim, 1), 'MPa : σbc / limite (acier ELU)') +
+          carte(fmt(s.sigmaS0, 0) + ' / ' + (isFinite(s.sigmaSLim) ? fmt(s.sigmaSLim, 0) : 'sans limite'), 'MPa : σs / limite (acier ELU)');
       }
       h += carte(fmt(r.AsFinal, 2), 'cm² d\'acier tendu retenu');
       if (t) {
-        h += carte(fmt(t.tauU, 2) + ' / ' + fmt(t.tauLim, 2), 'MPa : τu, limite') +
+        h += carte(fmt(t.tauU, 2) + ' / ' + fmt(t.tauLim, 2), 'MPa : τu / limite') +
           carte(fmt(t.ret, 2), 'cm²/m de cadres (At/st)') +
-          carte(fmt(t.st6, 0) + ' / ' + fmt(t.st8, 0), 'cm : espacement des cadres φ6 / φ8') +
+          carte(fmt(t.st6, 0) + ' / ' + fmt(t.st8, 0), 'cm : espacement cadres φ6 / φ8') +
           carte(fmt(t.stMax, 0), 'cm : espacement maximal');
       }
       h += carte(fmt(a.lsCm, 0), 'cm : scellement droit HA' + a.phiL + ' (' + fmt(a.lsParPhi, 1) + ' φ)') +
         carte(fmt(a.crochetCm, 0), 'cm : ancrage par crochet normal (0,4 ls)');
-      h += `<p class="hyp"><b>Verdicts</b> : ELU ✅ conforme · Effort tranchant ${ST(r.statuts.tranchant)} · ELS ${ST(r.statuts.els)} · Flèche ${ST(r.statuts.fleche)}.</p>`;
-      h += `<p class="hyp">Choix possibles pour ${fmt(r.AsFinal, 2)} cm² : ${barres(r.AsFinal, false)}.</p>`;
-      if (t && t.phiTMax) h += `<p class="hyp">Diamètre des cadres : au plus ${fmt(t.phiTMax, 1)} mm (h/35, φl, b/10).</p>`;
+      h += `<p class="hyp"><b>Données converties :</b> b = ${fmt(bCm / 100, 2)} m · d = ${fmt(dCm / 100, 2)} m · Mu = ${fmt(muKNm / 1000, 3)} MN·m${msKNm !== '' ? ' · Mser = ' + fmt(msKNm / 1000, 3) + ' MN·m' : ''}${vuKN !== '' ? ' · Vu = ' + fmt(vuKN / 1000, 3) + ' MN' : ''} · fc28 = ${fmt(fc28, 0)} MPa · fe = ${$('d-fe').value} MPa.</p>`;
+      h += `<p class="hyp"><b>Choix possibles pour ${fmt(r.AsFinal, 2)} cm² :</b> ${barres(r.AsFinal, false)}.</p>`;
+      if (t && t.phiTMax) h += `<p class="hyp"><b>Diamètre des cadres :</b> au plus ${fmt(t.phiTMax, 1)} mm (min(h/35, φl, b/10)).</p>`;
       h += `<p class="hyp">⚠️ Non vérifiés : flèche calculée (seule la dispense est examinée), dispositions des barres dans la section, arrêts de barres, appuis, effort tranchant aux appuis (ancrage). Armatures droites, béton sans reprise, HA, section sans acier comprimé.</p>`;
       $('grid-poutre').innerHTML = h;
       $('resultats-poutre').style.display = 'block';
     } catch (e) {
       delete RES.poutre;
-      $('grid-poutre').innerHTML = `<div class="avertissement" style="grid-column:1/-1">⚠️ ${e.message}</div>`;
+      $('grid-poutre').innerHTML = `<div class="avertissement erreur" style="grid-column:1/-1">⚠️ ${e.message}</div>`;
       $('resultats-poutre').style.display = 'block';
     }
   }
 
   function calculerPoteau() {
     try {
+      const fc28 = lireRequis('d-fc', 'fc28 (MPa)', { max: 60 });
+      const aCm = lireRequis('c-a', 'Côté a (cm)');
+      const bCm = lireRequis('c-b', 'Côté b (cm)');
+      const lfM = lireRequis('c-lf', 'Longueur de flambement lf (m)');
+      const nuKN = lireRequis('c-nu', 'Effort normal Nu (kN)');
+
       const r = BAEL.poteau({
-        fc28: $('d-fc').value, fe: $('d-fe').value, a: $('c-a').value / 100, b: $('c-b').value / 100,
-        lf: $('c-lf').value, Nu: $('c-nu').value / 1000
+        fc28, fe: $('d-fe').value, a: aCm / 100, b: bCm / 100,
+        lf: lfM, Nu: nuKN / 1000
       });
       RES.poteau = r;
-      $('grid-poteau').innerHTML = carte(fmt(r.lam, 1), 'élancement λ') +
+      const statutElancement = r.lam <= 50 ? 'conforme (λ ≤ 50)' : 'conforme avec flambement accru (50 < λ ≤ 70)';
+      const statutAcier = r.A <= r.Amax ? 'conforme (As ≤ 5 % B)' : 'non conforme (As > 5 % B)';
+      $('grid-poteau').innerHTML =
+        '<div class="verdicts-barre">' +
+          PILL('Élancement', statutElancement) +
+          PILL('Section d\'acier', statutAcier) +
+        '</div>' +
+        carte(fmt(r.lam, 1), 'élancement λ (limite 70)') +
         carte(fmt(r.alpha, 3), 'coefficient α') +
         carte(fmt(Math.max(r.AcalcCm2, 0), 2), 'cm² d\'acier calculé') +
-        carte(fmt(r.Amin, 2), 'cm² minimum') +
-        carte(fmt(r.A, 2), 'cm² retenu') +
-        `<p class="hyp">Choix possibles (nombre pair, 4 minimum) : ${barres(r.A, true)}.</p>` +
-        `<p class="hyp">Cadres : diamètre au moins le tiers du diamètre des barres longitudinales, espacement au plus ${fmt(r.stMaxCm, 0)} cm (et 15 fois le plus petit diamètre longitudinal).</p>` +
-        (r.avertissements.length ? `<p class="hyp">⚠️ ${r.avertissements.join(' ')}</p>` : '');
+        carte(fmt(r.Amin, 2), 'cm² minimum (BAEL)') +
+        carte(fmt(r.A, 2), 'cm² retenu (max ' + fmt(r.Amax, 1) + ' cm²)') +
+        `<p class="hyp"><b>Données converties :</b> section ${fmt(aCm / 100, 2)} m × ${fmt(bCm / 100, 2)} m · lf = ${fmt(lfM, 2)} m · Nu = ${fmt(nuKN / 1000, 3)} MN · fc28 = ${fmt(fc28, 0)} MPa · fe = ${$('d-fe').value} MPa.</p>` +
+        `<p class="hyp"><b>Choix possibles (nombre pair, 4 minimum) :</b> ${barres(r.A, true)}.</p>` +
+        `<p class="hyp"><b>Cadres :</b> diamètre ≥ φl / 3, espacement au plus ${fmt(r.stMaxCm, 0)} cm (et ≤ 15 fois le plus petit diamètre longitudinal).</p>` +
+        (r.avertissements.length ? `<div class="avertissement erreur" style="grid-column:1/-1;margin-top:8px">⚠️ ${r.avertissements.join(' ')}</div>` : '');
       $('resultats-poteau').style.display = 'block';
     } catch (e) {
       delete RES.poteau;
-      $('grid-poteau').innerHTML = `<div class="avertissement" style="grid-column:1/-1">⚠️ ${e.message}</div>`;
+      $('grid-poteau').innerHTML = `<div class="avertissement erreur" style="grid-column:1/-1">⚠️ ${e.message}</div>`;
       $('resultats-poteau').style.display = 'block';
     }
   }

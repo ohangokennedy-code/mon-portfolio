@@ -28,7 +28,7 @@
     }
   };
 
-  // HYPOTHÈSE À VALIDER PAR HANGO :
+  // VALIDÉ PAR HANGO :
   // Majoration structurelle de +5 % par niveau au-delà du RDC (fondations renforcées,
   // planchers hauts, escaliers, poteaux/poutres supplémentaires).
   const MAJORATION_PAR_ETAGE = 0.05;
