@@ -1,6 +1,6 @@
 # Guide développeur — Hango's Concept (`mon-porfolio`)
 
-Site statique (HTML, CSS, JavaScript vanilla, polices locales WOFF2, images WebP) déployé sur GitHub Pages.
+Site statique (HTML, CSS, JavaScript vanilla, polices locales WOFF2, images WebP) déployé sur Cloudflare Pages (`https://hangos-concept.pages.dev/`), avec redirection automatique depuis l'ancien lien GitHub Pages.
 
 ## Fichiers sources et minifiés
 

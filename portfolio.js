@@ -12,6 +12,88 @@
   }
   window.BTP_TRACK = suivre;
 
+  // Gestion du thème clair / sombre (suit le thème système par défaut)
+  (function () {
+    const CLE = 'hc-theme';
+    const root = document.documentElement;
+    const mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const iconSoleil = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+    const iconLune = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+    function themeActuel() {
+      return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    }
+
+    function appliquer(t) {
+      if (t === 'light') {
+        root.setAttribute('data-theme', 'light');
+      } else {
+        root.setAttribute('data-theme', 'dark');
+      }
+      if (metaTheme) {
+        metaTheme.setAttribute('content', t === 'light' ? '#f4f7fb' : '#06101c');
+      }
+      majBouton();
+    }
+
+    let btnTheme = null;
+    function majBouton() {
+      if (!btnTheme) return;
+      const clair = themeActuel() === 'light';
+      btnTheme.innerHTML = clair ? iconLune : iconSoleil;
+      const lib = clair ? 'Passer en mode sombre' : 'Passer en mode clair';
+      btnTheme.setAttribute('aria-label', lib);
+      btnTheme.setAttribute('title', lib);
+      btnTheme.setAttribute('aria-pressed', String(clair));
+    }
+
+    const bar = document.querySelector('header .bar');
+    if (bar) {
+      const mbExist = bar.querySelector('.menu-btn');
+      let zone = bar.querySelector('.hdr-actions');
+      if (!zone) {
+        zone = document.createElement('div');
+        zone.className = 'hdr-actions';
+        if (mbExist) {
+          bar.insertBefore(zone, mbExist);
+          zone.appendChild(mbExist);
+        } else {
+          bar.appendChild(zone);
+        }
+      }
+      btnTheme = document.createElement('button');
+      btnTheme.type = 'button';
+      btnTheme.className = 'theme-btn';
+      zone.insertBefore(btnTheme, zone.firstChild);
+      btnTheme.addEventListener('click', () => {
+        const suivant = themeActuel() === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem(CLE, suivant); } catch (e) {}
+        appliquer(suivant);
+        suivre('toggle_theme', { theme: suivant });
+      });
+    }
+
+    // Initialisation cohérente avec le script <head>
+    let saved = null;
+    try { saved = localStorage.getItem(CLE); } catch (e) {}
+    if (saved === 'light' || saved === 'dark') {
+      appliquer(saved);
+    } else {
+      appliquer(mq && mq.matches ? 'light' : 'dark');
+    }
+
+    if (mq && mq.addEventListener) {
+      mq.addEventListener('change', e => {
+        let s = null;
+        try { s = localStorage.getItem(CLE); } catch (err) {}
+        if (s !== 'light' && s !== 'dark') {
+          appliquer(e.matches ? 'light' : 'dark');
+        }
+      });
+    }
+  })();
+
   // Menu mobile accessible
   const nav = document.querySelector('nav');
   const mb = document.querySelector('.menu-btn');
